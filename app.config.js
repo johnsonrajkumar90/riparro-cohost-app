@@ -9,7 +9,18 @@ module.exports = ({ config }) => {
   if (firebase.android) config.android.googleServicesFile = './google-services.json';
   if (firebase.ios) config.ios.googleServicesFile = './GoogleService-Info.plist';
   if (firebase.android || firebase.ios) plugins.push('@react-native-firebase/app', '@react-native-firebase/messaging');
-  plugins.push(['expo-build-properties', { ios: { useFrameworks: 'static', forceStaticLinking: ['RNFBApp', 'RNFBMessaging'] } }]);
+  // Android release: the code shrinker (R8) removed the background-task database classes, so the app closed on start.
+  const keepRules = [
+    '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+    '-keep class androidx.work.impl.WorkDatabase_Impl { *; }',
+    '-keep class androidx.work.** { *; }',
+    '-keep class androidx.room.** { *; }',
+    '-keep class com.razorpay.** { *; }',
+    '-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod',
+    '-dontwarn com.razorpay.**',
+    '-optimizations !method/inlining/*',
+  ].join('\n');
+  plugins.push(['expo-build-properties', { ios: { useFrameworks: 'static', forceStaticLinking: ['RNFBApp', 'RNFBMessaging'] }, android: { extraProguardRules: keepRules } }]);
   const androidKey = process.env.GOOGLE_MAPS_ANDROID_KEY || process.env.GOOGLE_MAPS_API_KEY || '';
   const iosKey = process.env.GOOGLE_MAPS_IOS_KEY || '';
   plugins.push(['react-native-maps', { androidGoogleMapsApiKey: androidKey || undefined, iosGoogleMapsApiKey: iosKey || undefined }]);
