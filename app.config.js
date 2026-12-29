@@ -13,6 +13,7 @@ module.exports = ({ config }) => {
   const androidKey = process.env.GOOGLE_MAPS_ANDROID_KEY || process.env.GOOGLE_MAPS_API_KEY || '';
   const iosKey = process.env.GOOGLE_MAPS_IOS_KEY || '';
   plugins.push(['react-native-maps', { androidGoogleMapsApiKey: androidKey || undefined, iosGoogleMapsApiKey: iosKey || undefined }]);
+  plugins.unshift('./plugins/withFcmManifestFix'); // first in the list = runs last, after the others added theirs
   config.plugins = plugins;
   config.extra = { ...config.extra, iosGoogleMaps: !!iosKey, firebase };
   config.ios.infoPlist = { ...(config.ios.infoPlist || {}), LSApplicationQueriesSchemes: ['comgooglemaps', 'whatsapp', 'tel'], UIBackgroundModes: ['remote-notification'] };
