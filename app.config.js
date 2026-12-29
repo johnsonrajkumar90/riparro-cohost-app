@@ -18,15 +18,19 @@ module.exports = ({ config }) => {
     '-keep class com.razorpay.** { *; }',
     '-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod',
     '-dontwarn com.razorpay.**',
+    '-keep class com.reactnativegooglesignin.** { *; }',
     '-optimizations !method/inlining/*',
   ].join('\n');
   plugins.push(['expo-build-properties', { ios: { useFrameworks: 'static', forceStaticLinking: ['RNFBApp', 'RNFBMessaging'] }, android: { extraProguardRules: keepRules } }]);
+  // Google sign-in: Android needs nothing here (an Android OAuth client in Google Cloud). iPhone needs the iOS client ID.
+  const googleIos = process.env.GOOGLE_IOS_CLIENT_ID || '';
+  if (googleIos) plugins.push(['@react-native-google-signin/google-signin', { iosUrlScheme: 'com.googleusercontent.apps.' + googleIos.replace('.apps.googleusercontent.com', '') }]);
   const androidKey = process.env.GOOGLE_MAPS_ANDROID_KEY || process.env.GOOGLE_MAPS_API_KEY || '';
   const iosKey = process.env.GOOGLE_MAPS_IOS_KEY || '';
   plugins.push(['react-native-maps', { androidGoogleMapsApiKey: androidKey || undefined, iosGoogleMapsApiKey: iosKey || undefined }]);
   plugins.unshift('./plugins/withFcmManifestFix'); // first in the list = runs last, after the others added theirs
   config.plugins = plugins;
-  config.extra = { ...config.extra, iosGoogleMaps: !!iosKey, firebase };
+  config.extra = { ...config.extra, iosGoogleMaps: !!iosKey, firebase, googleIos: googleIos || null };
   config.ios.infoPlist = { ...(config.ios.infoPlist || {}), LSApplicationQueriesSchemes: ['comgooglemaps', 'whatsapp', 'tel'], UIBackgroundModes: ['remote-notification'] };
   if (process.env.API_URL) config.extra.apiUrl = process.env.API_URL;
   if (process.env.ANDROID_VERSION_CODE) config.android.versionCode = Number(process.env.ANDROID_VERSION_CODE);

@@ -14,7 +14,7 @@ function Gate() {
   const seg = useSegments();
   useEffect(() => {
     if (!ready) return;
-    const atLogin = seg[0] === 'login';
+    const atLogin = seg[0] === 'login' || seg[0] === 'forgot'; // signed-out screens
     if (!me && !atLogin) router.replace('/login');
     if (me && atLogin) router.replace('/');
   }, [ready, me, seg]);
@@ -28,6 +28,7 @@ function Gate() {
   return (
     <Stack screenOptions={{ headerStyle: { backgroundColor: C.navy8 }, headerTintColor: '#fff', headerTitleStyle: { fontWeight: '700' }, contentStyle: { backgroundColor: C.bg } }}>
       <Stack.Screen name="login" options={{ headerShown: false }} />
+      <Stack.Screen name="forgot" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
     </Stack>
   );

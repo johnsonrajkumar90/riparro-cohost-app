@@ -14,7 +14,7 @@ export type Me = {
 
 type Ctx = {
   ready: boolean; me: Me | null; pg: number; setPg: (id: number) => void;
-  signIn: (email: string, password: string) => Promise<void>; signOut: () => Promise<void>; refresh: () => Promise<void>;
+  signIn: (email: string, password: string) => Promise<void>; signInGoogle: (idToken: string) => Promise<void>; signOut: () => Promise<void>; refresh: () => Promise<void>;
   can: (perm: string) => boolean;
 };
 const AuthCtx = createContext<Ctx>(null as any);
@@ -46,10 +46,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })();
   }, [clear]);
 
-  const signIn = async (email: string, password: string) => {
+  const device = () => {
     const { Platform } = require('react-native');
     const Device = require('expo-device');
-    const r = await api<Me & { token: string }>('/login', { body: { email, password, device: Device.modelName || Platform.OS, platform: Platform.OS } });
+    return { device: Device.modelName || Platform.OS, platform: Platform.OS };
+  };
+  const signIn = async (email: string, password: string) => finish(await api<Me & { token: string }>('/login', { body: { email, password, ...device() } }));
+  /** "Continue with Google": Google's ID token from the phone; Co host checks it and signs in the matching account. */
+  const signInGoogle = async (idToken: string) => finish(await api<Me & { token: string }>('/login/google', { body: { id_token: idToken, ...device() } }));
+  const finish = async (r: Me & { token: string }) => {
     setToken(r.token); await store.set('cohost.token', r.token);
     const { token, ...m } = r; void token;
     setMe(m); await store.set('cohost.me', JSON.stringify(m));
@@ -64,5 +69,5 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const can = (perm: string) => !!me && (me.pg_permissions || []).includes(perm);
   const pgOk = me?.pgs.some(p => p.id === pg) ? pg : 0;
 
-  return <AuthCtx.Provider value={{ ready, me, pg: pgOk, setPg, signIn, signOut, refresh, can }}>{children}</AuthCtx.Provider>;
+  return <AuthCtx.Provider value={{ ready, me, pg: pgOk, setPg, signIn, signInGoogle, signOut, refresh, can }}>{children}</AuthCtx.Provider>;
 }
