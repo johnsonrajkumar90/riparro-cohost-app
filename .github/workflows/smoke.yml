@@ -1,0 +1,42 @@
+# Opens the latest built APK on an Android emulator and saves what happened (logcat, screenshots)
+# on the "smoke" branch: RESULT.txt, logcat.txt, crash.txt, screen-*.png.
+name: Open the app on an emulator
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build Android app"]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  smoke:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the APK from the builds branch
+        run: |
+          git clone -q --depth 1 --branch builds "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds
+          ls -la builds; cp builds/*.apk app.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash -c 'mkdir -p out; adb install -r app.apk > out/install.txt 2>&1; adb logcat -c; adb shell monkey -p com.triparro.cohost -c android.intent.category.LAUNCHER 1 > out/launch.txt 2>&1; sleep 8; adb exec-out screencap -p > out/screen-8s.png; sleep 17; adb exec-out screencap -p > out/screen-25s.png; adb shell pidof com.triparro.cohost > out/pid.txt 2>&1 || true; adb logcat -d -v time > out/logcat.txt; adb logcat -d -b crash -v time > out/crash.txt || true'
+      - name: Save the result on the "smoke" branch
+        if: always()
+        run: |
+          mkdir -p out
+          if [ -s out/pid.txt ]; then S="app RUNNING after 25 s"; else S="app NOT running after 25 s (closed or crashed)"; fi
+          echo "$S · $(cat builds/RESULT.txt 2>/dev/null)" > out/RESULT.txt
+          grep -E "FATAL EXCEPTION|AndroidRuntime|ReactNativeJS|Error|Exception" out/logcat.txt | grep -v "^--------- beginning" | head -400 > out/errors.txt || true
+          cd out && git init -q && git checkout -q -b smoke
+          git -c user.name="build bot" -c user.email="builds@users.noreply.github.com" add . && git -c user.name="build bot" -c user.email="builds@users.noreply.github.com" commit -q -m "smoke: $S"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" smoke
