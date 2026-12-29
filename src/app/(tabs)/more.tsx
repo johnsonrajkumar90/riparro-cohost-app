@@ -33,7 +33,7 @@ export default function More() {
         <Row left={<Icon name="log-out-outline" size={22} color={C.bad} />} title={<Text style={{ color: C.bad, fontWeight: '700', fontSize: 15 }}>Sign out</Text>} testID="signout"
           onPress={async () => { if (await ask('Sign out?', 'You can sign in again with the same email and password.', 'Sign out')) await signOut(); }} />
       </Card>
-      <T mute style={{ textAlign: 'center' }}>TripArro Co host app 1.1.0 · Co host {me.version}</T>
+      <T mute style={{ textAlign: 'center' }}>TripArro Co host app 1.1.1 · Co host {me.version}</T>
     </Screen>
   );
 }

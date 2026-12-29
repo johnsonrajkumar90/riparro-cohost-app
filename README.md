@@ -8,7 +8,7 @@ The app talks to Co host's own API (`/api/app/…`). Co host v4.10.0 or later mu
 |---|---|
 | App name | TripArro Co host |
 | Android package / iOS bundle | `com.triparro.cohost` (permanent once published) |
-| Version | 1.1.0 (`app.json`); on GitHub the Android build number = the workflow run number |
+| Version | 1.1.1 (`app.json`); on GitHub the Android build number = the workflow run number |
 | Server | `https://manage.triparro.com` (`app.json` → `extra.apiUrl`, or `API_URL=…` when building) |
 | Design | Co host's web design (navy, red actions, white cards). The colours live in `src/lib/theme.ts`, so a new design can replace them in one place |
 
