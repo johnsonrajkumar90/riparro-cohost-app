@@ -12,6 +12,21 @@ import { C, dlong, dshort, inr } from '../../lib/theme';
 
 const ST: Record<string, string> = { active: 'ok', pending: 'warn', paid: 'ok', expired: 'muted', cancelled: 'muted', failed: 'bad', running: 'ok', waiting: 'info', done: 'muted' };
 
+// What a plan gives, without repeating TripArro's own feature lines ("Student leads" twice, etc.).
+const perks = (p: any): string[] => {
+  const out: string[] = [];
+  const has = (x: RegExp) => out.some(o => x.test(o));
+  for (const f of [p.cohost && 'PG Manager in Co host', p.leads && 'Student leads', p.sponsored_days && `${p.sponsored_days} days Sponsored`, ...(p.features || [])]) {
+    if (!f) continue;
+    const t = String(f).trim();
+    if (/pg manager/i.test(t) && has(/pg manager/i)) continue;
+    if (/student leads/i.test(t) && has(/student leads/i)) continue;
+    if (/sponsored/i.test(t) && has(/sponsored/i)) continue;
+    if (!out.some(o => o.toLowerCase() === t.toLowerCase())) out.push(t);
+  }
+  return out;
+};
+
 export default function Plan() {
   const q = useLoad<any>('/plan');
   const { refresh } = useAuth();
@@ -55,7 +70,7 @@ export default function Plan() {
                   <View style={{ flex: 1 }}><Text style={{ fontWeight: '800', fontSize: 17, color: C.ink }}>{p.name}</Text><T mute>{p.period === 'yearly' ? '1 year' : '1 month'}{p.max_pgs ? ` · up to ${p.max_pgs} PG${p.max_pgs === 1 ? '' : 's'}` : ''}{p.max_rooms ? ` · ${p.max_rooms} rooms` : ''}</T></View>
                   <View style={{ alignItems: 'flex-end' }}><Text style={{ fontWeight: '800', fontSize: 18, color: C.ink }}>{inr(p.amount, 0)}</Text><T mute size={12}>{inr(p.price)} + GST</T></View>
                 </View>
-                {[p.cohost && 'PG Manager in Co host', p.leads && 'Student leads', p.sponsored_days && `${p.sponsored_days} days Sponsored`, ...p.features].filter(Boolean).map((f: string, i: number) => (
+                {perks(p).map((f: string, i: number) => (
                   <View key={i} style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}><Icon name="checkmark-circle" size={16} color={C.ok} /><T>{f}</T></View>
                 ))}
                 <Btn title={busy === 'p' + p.id ? 'Opening Razorpay…' : `Pay ${inr(p.amount, 0)}`} icon="card-outline" busy={busy === 'p' + p.id} disabled={!d.razorpay || !!busy}
