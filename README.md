@@ -113,3 +113,13 @@ npm run typecheck
 | `src/app/` | The screens (Expo Router): `(tabs)/` holds Today, Bookings, Enquiries, PG and More, plus `booking/`, `enquiry/`, `pg/` and `finance.tsx` |
 | `src/components/` | The UI kit (`ui.tsx`), booking rows, the PG home, pickers and private images |
 | `src/lib/` | The API client, sign-in, alerts, the theme, the data loader and alert links |
+
+## Sign-in: new design, Forgot password, Continue with Google (1.2.0)
+
+- **New sign-in screen.** Navy top and a white sheet, the same look as the website's new login.
+- **Forgot password.** All inside the app: email → 6-digit code → new password. Needs Co host v4.13.0.
+- **Continue with Google.** Uses the phone's native Google account picker; no web page opens. The button shows only when Co host's Admin → Settings → Google sign-in is on.
+  - **Android:** needs an Android OAuth client in TripArro's Google Cloud project, with package `com.triparro.cohost` and these SHA-1s:
+    - upload key: `A7:A1:4B:BA:7B:C4:36:87:9C:B7:E9:83:B3:9E:F0:F4:D9:F2:EA:EE`
+    - Google Play's app signing key: shown in Play Console → App integrity.
+  - **iPhone:** build with `GOOGLE_IOS_CLIENT_ID` set. Without it, the button is hidden on iPhone.
