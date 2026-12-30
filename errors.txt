@@ -1,0 +1,391 @@
+12-30 11:43:54.979 E/AwarenessRouterSyncMgr( 1668): Exception while syncing fences
+12-30 11:43:54.979 E/AwarenessRouterSyncMgr( 1668): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+12-30 11:43:54.979 E/AwarenessRouterSyncMgr( 1668): Caused by: java.lang.IllegalStateException: Account associated with identity was null
+12-30 11:43:55.052 D/AndroidRuntime( 2753): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 11:43:55.056 I/AndroidRuntime( 2753): Using default boot image
+12-30 11:43:55.056 I/AndroidRuntime( 2753): Leaving lock profiling enabled
+12-30 11:43:55.214 E/BackupHelper(  833): java.io.FileNotFoundException: /data/user_de/0/com.google.android.permissioncontroller/files/delayed_restore_permissions.xml: open failed: ENOENT (No such file or directory)
+12-30 11:43:55.214 E/BackupHelper(  833): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 11:43:55.216 D/AndroidRuntime( 2753): Calling main entry com.android.commands.monkey.Monkey
+12-30 11:43:55.235 W/ModernMediaScanner( 1593): Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+12-30 11:43:55.238 W/AsyncOperation( 1407): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-30 11:43:55.355 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:55.359 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:55.378 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:55.379 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:55.737 I/AndroidRuntime( 2753): VM exiting with result code 0.
+12-30 11:43:55.851 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:55.851 W/Telephony( 1047): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:55.952 W/AsyncOperation( 1407): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-30 11:43:56.042 W/AsyncOperation( 1407): OperationException[Status{statusCode=Empty (package not registered?) or malformed snapshot token for null: , resolution=null}]
+12-30 11:43:56.043 E/WifiStaIfaceAidlImpl(  519): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-30 11:43:56.049 E/WifiStaIfaceAidlImpl(  519): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-30 11:43:56.178 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:56.184 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:56.298 E/OneSearchSuggestProvider( 1092): io.grpc.StatusRuntimeException: UNKNOWN
+12-30 11:43:56.330 W/SnapshotHandler( 1603): java.io.FileNotFoundException: /data/user/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+12-30 11:43:56.330 W/SnapshotHandler( 1603): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 11:43:56.413 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:56.413 W/Telephony( 1047): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:56.447 E/A       ( 1676): Error downloading doodle.
+12-30 11:43:56.447 E/A       ( 1676): java.lang.InterruptedException
+12-30 11:43:56.572 E/SystemServiceRegistry(  995): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-30 11:43:56.663 W/ConfigFileUtils( 1537): Failed to read asset ChimeraModuleSetList.pb: java.io.FileNotFoundException: ChimeraModuleSetList.pb
+12-30 11:43:56.775 W/A       ( 1676): Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-30 11:43:56.775 W/A       ( 1676): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-30 11:43:56.775 W/A       ( 1676): Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-30 11:43:56.775 W/A       ( 1676): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-30 11:43:56.845 E/WifiStaIfaceAidlImpl(  519): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-30 11:43:56.866 I/netd    (  333): networkAddInterface(100, wlan0) -> ServiceSpecificException(64, "Machine is not on the network") <0.04ms>
+12-30 11:43:56.866 W/ConnectivityService(  519): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 11:43:56.870 I/netd    (  333): networkAddRouteParcel(100, RouteInfoParcel{destination: fe80::/64, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+12-30 11:43:56.874 I/netd    (  333): networkAddRouteParcel(100, RouteInfoParcel{destination: 10.0.2.0/24, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+12-30 11:43:56.876 E/ConnectivityService(  519): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 11:43:56.975 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.009 E/WifiStaIfaceAidlImpl(  519): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-30 11:43:57.052 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.173 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.203 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.221 W/A       ( 1676): Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-30 11:43:57.221 W/A       ( 1676): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-30 11:43:57.222 E/WifiStaIfaceAidlImpl(  519): stopRssiMonitoring failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+12-30 11:43:57.285 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.299 D/NetworkMonitor/100(  995): PROBE_DNS www.google.com 13ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkQuery failed: ENONET (Machine is not on the network)
+12-30 11:43:57.300 I/ReactNativeJS( 2846): Running "main"
+12-30 11:43:57.307 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.309 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.310 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.313 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.313 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.314 D/NetworkMonitor/100(  995): PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-30 11:43:57.348 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:57.546 E/WifiStaIfaceAidlImpl(  519): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-30 11:43:57.555 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:57.571 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.572 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.573 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.574 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:57.575 E/WifiStaIfaceAidlImpl(  519): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-30 11:43:57.590 W/ChimeraSrvcProxy( 1407): Failed to read the buffer size file. Using default NullBinder reply size. java.io.FileNotFoundException: /data/user_de/0/com.google.android.gms/files/binder_buffer_size.txt: open failed: ENOENT (No such file or directory)
+12-30 11:43:57.609 I/ChimeraSrvcProxy( 1407): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-30 11:43:57.613 E/netd    (  333): Error adding route 0.0.0.0/0 -> 10.0.2.2 wlan0 to table 1016: Network is unreachable
+12-30 11:43:57.613 I/netd    (  333): networkAddRouteParcel(100, RouteInfoParcel{destination: 0.0.0.0/0, ifName: wlan0, nextHop: 10.0.2.2, mtu: 0}) -> ServiceSpecificException(101, "Network is unreachable") <0.13ms>
+12-30 11:43:57.614 E/ConnectivityService(  519): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Network is unreachable (code 101)
+12-30 11:43:57.666 I/ChimeraSrvcProxy( 1407): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-30 11:43:57.730 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:43:57.730 D/NetworkMonitor/100(  995): PROBE_DNS connectivitycheck.gstatic.com 87ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:43:57.743 E/netd    (  333): Error adding route ::/0 -> fe80::2 wlan0 to table 1016: File exists
+12-30 11:43:57.760 D/NetworkMonitor/100(  995): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-30 11:43:57.794 D/NetworkMonitor/100(  995): PROBE_FALLBACK http://www.google.com/gen_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-30 11:43:58.243 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.243 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.243 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.244 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.341 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.367 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.369 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.376 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.377 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.378 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.385 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.394 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.518 I/VoiceDataManager( 2955): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+12-30 11:43:58.518 I/VoiceDataManager( 2955): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+12-30 11:43:58.779 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:58.779 W/Telephony( 1047): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:58.912 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:58.914 W/Telephony( 1047): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:58.963 I/netd    (  333): networkAddInterface(101, eth0) -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+12-30 11:43:58.963 W/ConnectivityService(  519): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 11:43:58.963 I/netd    (  333): networkAddRouteParcel(101, RouteInfoParcel{destination: 10.0.2.0/24, ifName: eth0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+12-30 11:43:58.963 E/ConnectivityService(  519): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 11:43:58.963 I/netd    (  333): networkAddRouteParcel(101, RouteInfoParcel{destination: 0.0.0.0/0, ifName: eth0, nextHop: 10.0.2.2, mtu: 1500}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+12-30 11:43:58.963 E/ConnectivityService(  519): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 11:43:58.971 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:58.993 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.054 W/SpeechPackManager( 1470): Caused by: khj: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "dl.google.com": No address associated with hostname, url: https://dl.google.com/android/voice/gboard/terse/superpacks-manifest-20191212.json
+12-30 11:43:59.059 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.083 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.086 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:43:59.086 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:43:59.119 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.124 E/PhenotypeFlagCommitter( 2314): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:43:59.126 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.132 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.135 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.138 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.153 E/FirebaseInstanceId( 1668): java.util.concurrent.ExecutionException: aqqd: Firebase Installations Service is unavailable. Please try again later.
+12-30 11:43:59.162 I/ChimeraSrvcProxy( 1407): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-30 11:43:59.164 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.164 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.164 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.167 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.173 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.176 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.188 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.191 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.193 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.194 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.194 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.194 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.194 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.203 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.204 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.204 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.204 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.205 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.205 D/NetworkMonitor/100(  995): PROBE_DNS www.google.com 137ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:43:59.206 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.207 D/NetworkMonitor/100(  995): PROBE_DNS connectivitycheck.gstatic.com 201ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:43:59.208 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.208 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.272 E/SuperpacksManagerImpl( 1470): Caused by: khj: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "dl.google.com": No address associated with hostname, url: https://dl.google.com/android/voice/gboard/terse/superpacks-manifest-20191212.json
+12-30 11:43:59.283 D/NetworkMonitor/100(  995): PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-30 11:43:59.300 D/NetworkMonitor/100(  995): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-30 11:43:59.350 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:43:59.388 D/NetworkMonitor/100(  995): PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-30 11:43:59.507 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.536 E/FirebaseInstanceId( 2314): java.util.concurrent.ExecutionException: avwt: Firebase Installations Service is unavailable. Please try again later.
+12-30 11:43:59.539 W/GoogleTagManager( 1668): Error when loading resources from url: https://www.googletagmanager.com/r?id=GTM-K9CNX3&v=a65833898 Unable to resolve host "www.googletagmanager.com": No address associated with hostname
+12-30 11:43:59.557 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.571 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.572 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.572 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.578 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.586 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.587 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.587 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.587 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.591 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.616 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.626 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.626 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.655 E/SuperDelight( 1470): Caused by: khj: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "www.gstatic.com": No address associated with hostname, url: https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+12-30 11:43:59.723 E/SuperpacksManagerImpl( 1470): Caused by: khj: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "www.gstatic.com": No address associated with hostname, url: https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+12-30 11:43:59.747 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.753 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.753 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.755 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.772 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.806 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.851 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.852 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.864 W/ProviderInstaller( 1679): Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-30 11:43:59.879 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.919 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.921 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.929 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.939 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:43:59.940 W/BestClock(  519): java.time.DateTimeException: Missing network time fix
+12-30 11:44:00.068 E/SystemServiceRegistry(  995): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-30 11:44:00.160 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:00.160 W/Telephony( 1047): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:00.196 E/PhenotypeFlagCommitter( 3082): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:00.327 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:00.648 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:01.077 W/AiAiFed ( 1590): java.lang.IllegalArgumentException: Unsupported response code3
+12-30 11:44:01.440 W/AsyncOperation( 1407): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-30 11:44:01.640 E/GmsCoreLogger( 1407): java.util.concurrent.ExecutionException: java.util.concurrent.TimeoutException
+12-30 11:44:01.640 E/GmsCoreLogger( 1407): Caused by: java.util.concurrent.TimeoutException
+12-30 11:44:01.657 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:01.710 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:01.773 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:01.773 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:01.774 D/NetworkMonitor/100(  995): PROBE_DNS connectivitycheck.gstatic.com 82ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:01.774 D/NetworkMonitor/100(  995): PROBE_DNS www.google.com 63ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:01.788 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:01.857 D/NetworkMonitor/100(  995): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-30 11:44:01.900 D/NetworkMonitor/100(  995): PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-30 11:44:01.917 D/NetworkMonitor/100(  995): PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-30 11:44:02.244 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:02.465 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:02.517 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:02.517 W/Telephony( 1047): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:02.557 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:02.571 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:02.669 W/Telephony( 1047): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-30 11:44:02.854 E/SystemServiceRegistry(  995): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-30 11:44:02.900 W/AiAiFed ( 1590): java.lang.IllegalArgumentException: Unsupported response code3
+12-30 11:44:02.926 E/constellation( 1537): java.io.IOException: AUTHENTICATION_FAILED
+12-30 11:44:03.044 W/AiAiAutofill( 1590): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-30 11:44:03.048 W/AiAiFed ( 1590): java.lang.IllegalArgumentException: Unsupported response code3
+12-30 11:44:03.112 W/AsyncOperation( 1407): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-30 11:44:03.119 W/AsyncOperation( 1407): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-30 11:44:03.154 W/ConfigFileUtils( 1537): Failed to read asset ChimeraModuleSetList.pb: java.io.FileNotFoundException: ChimeraModuleSetList.pb
+12-30 11:44:03.426 W/AsyncOperation( 1407): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-30 11:44:03.592 W/AsyncOperation( 1407): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-30 11:44:03.626 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:03.641 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:04.005 E/TaskWorkerFactory( 2388): java.lang.NoSuchMethodException: com.android.devicelockcontroller.provision.worker.DeviceCheckInWorker.<init> [class android.content.Context, class androidx.work.WorkerParameters, interface com.google.common.util.concurrent.ListeningExecutorService]
+12-30 11:44:04.562 E/dlpn    ( 1407): RuntimeException while executing runnable dlqc{qze@6a34460} with executor MoreExecutors.directExecutor()
+12-30 11:44:04.562 E/dlpn    ( 1407): java.lang.NullPointerException: Attempt to get length of null array
+12-30 11:44:05.220 E/PhenotypeFlagCommitter( 1537): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:05.277 I/NearbyDiscovery( 1407): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:05.994 E/ActivityManager(  519): Unable to freeze binder for 4159: java.lang.RuntimeException: Unable to freeze/unfreeze binder
+12-30 11:44:06.099 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:06.099 D/NetworkMonitor/100(  995): PROBE_DNS www.google.com 4ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:06.128 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:06.128 D/NetworkMonitor/100(  995): PROBE_DNS connectivitycheck.gstatic.com 32ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:06.209 D/NetworkMonitor/100(  995): PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-30 11:44:06.220 D/NetworkMonitor/100(  995): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-30 11:44:06.232 D/NetworkMonitor/100(  995): PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-30 11:44:06.271 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:06.438 I/NearbyDiscovery( 1407): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:06.569 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:06.675 E/PackageManager(  519): java.util.concurrent.TimeoutException: [Optimistic Bind] Didn't bind to resolver in time!
+12-30 11:44:06.691 W/GCM-GMS ( 1537): Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+12-30 11:44:07.020 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:07.075 E/enyj    ( 1537): java.lang.RuntimeException: ManagedChannel allocation site
+12-30 11:44:07.077 E/enyj    ( 1537): java.lang.RuntimeException: ManagedChannel allocation site
+12-30 11:44:07.157 E/VS.BluetoothShim( 1603): Error locating SCO method
+12-30 11:44:07.157 E/VS.BluetoothShim( 1603): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+12-30 11:44:07.226 E/PhoneInterfaceManager( 1047): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-30 11:44:07.226 E/PhoneInterfaceManager( 1047): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+12-30 11:44:07.234 W/BaseSearchIndex( 1048): Error initial controller
+12-30 11:44:07.249 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:07.291 W/BaseSearchIndex( 1048): Error initial controller
+12-30 11:44:07.333 W/FileUtils(  519): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-30 11:44:07.445 E/SystemServiceRegistry( 1048): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-30 11:44:07.497 E/HardwareInfoFeatureProviderImpl( 1048): java.lang.NumberFormatException: For input string: "E"
+12-30 11:44:07.638 E/PhenotypeFlagCommitter( 4015): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:07.767 W/CorpusConfigHelper( 1676): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-30 11:44:07.767 W/CorpusConfigHelper( 1676): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-30 11:44:07.820 I/NearbyDiscovery( 1407): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:07.967 W/GCM-GMS ( 1537): Failed to get direct boot token: java.io.IOException: AUTHENTICATION_FAILED
+12-30 11:44:08.197 W/SemanticLocation( 1407): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 255812 nanoseconds delay) for dlnx@b84c4ea[status=PENDING, info=[function=[bzrs@28353db]]]
+12-30 11:44:08.302 W/ModernMediaScanner( 1593): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-30 11:44:08.302 E/IndexablesProvider( 4357): java.lang.IllegalStateException: We should initialize FormFactorUtils before getting instance.
+12-30 11:44:08.583 W/NetworkScheduler( 1407): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-30 11:44:08.705 W/RingtonePlayer(  831): java.io.IOException: setDataSource failed.: status=0x80000000
+12-30 11:44:08.762 W/PeoplePU( 1537): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-30 11:44:08.765 W/PeoplePU( 1537): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-30 11:44:08.765 W/PeoplePU( 1537): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-30 11:44:08.765 W/PeoplePU( 1537): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-30 11:44:08.765 W/PeoplePU( 1537): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-30 11:44:08.765 W/PeoplePU( 1537): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-30 11:44:08.765 W/PeoplePU( 1537): Caused by: android.os.RemoteException: Remote stack trace:
+12-30 11:44:08.835 W/PeoplePU( 1537): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-30 11:44:08.835 W/PeoplePU( 1537): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-30 11:44:08.835 W/PeoplePU( 1537): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-30 11:44:09.114 W/BugleRcs( 4343): android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+12-30 11:44:09.378 E/PhenotypeFlagCommitter( 1537): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:09.702 E/bwel    ( 1407): java.lang.InterruptedException
+12-30 11:44:09.800 I/SemanticLocation( 1407): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/default_model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-30 11:44:09.800 I/SemanticLocation( 1407): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 11:44:09.821 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:09.822 I/SemanticLocation( 1407): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-30 11:44:09.822 I/SemanticLocation( 1407): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 11:44:09.947 W/Conscrypt( 1537): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:10.519 I/SemanticLocation( 1407): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-30 11:44:10.519 I/SemanticLocation( 1407): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 11:44:11.140 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:11.165 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:11.414 W/ModernMediaScanner( 1593): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-30 11:44:11.414 W/ModernMediaScanner( 1593): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-30 11:44:11.952 W/ModernMediaScanner( 1593): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-30 11:44:12.012 W/MediaProvider( 1593): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+12-30 11:44:12.018 W/MediaProvider( 1593): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+12-30 11:44:12.940 W/PhenotypeRegOp( 1537): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:14.247 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:14.247 D/NetworkMonitor/100(  995): PROBE_DNS www.google.com 4ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:14.250 W/DnsResolver(  995): resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:14.250 D/NetworkMonitor/100(  995): PROBE_DNS connectivitycheck.gstatic.com 5ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-30 11:44:14.250 D/NetworkMonitor/100(  995): PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-30 11:44:14.252 D/NetworkMonitor/100(  995): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-30 11:44:14.262 D/NetworkMonitor/100(  995): PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-30 11:44:14.277 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.dialershared.directboot#com.google.android.dialer(change count changed - expected 1  but was 0), resolution=null}]
+12-30 11:44:14.277 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.dialershared.directboot#com.google.android.dialer(change count changed - expected 1  but was 0), resolution=null}]
+12-30 11:44:14.340 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.search.audio.device#com.google.android.tts(change count changed - expected 1  but was 0), resolution=null}]
+12-30 11:44:16.077 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.search.audio.device#com.google.android.tts(change count changed - expected 1  but was 0), resolution=null}]
+12-30 11:44:16.360 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.search.device#com.google.android.tts(change count changed - expected 2  but was 0), resolution=null}]
+12-30 11:44:16.377 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.search.device#com.google.android.tts(change count changed - expected 2  but was 0), resolution=null}]
+12-30 11:44:16.471 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.googlequicksearchbox(change count changed - expected 3  but was 1), resolution=null}]
+12-30 11:44:16.621 E/ApplicationPropertiesBu( 1676): Error when converting version: messages.android_20230529_03_RC01_alldpi.x86_64.phone
+12-30 11:44:16.621 E/ApplicationPropertiesBu( 1676): java.lang.NumberFormatException: For input string: "messages"
+12-30 11:44:16.656 W/A       ( 1676): Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-30 11:44:16.656 W/A       ( 1676): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-30 11:44:16.656 W/A       ( 1676): Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-30 11:44:16.656 W/A       ( 1676): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-30 11:44:16.684 W/CorpusConfigHelper( 1676): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-30 11:44:16.684 W/CorpusConfigHelper( 1676): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-30 11:44:16.729 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-30 11:44:16.729 W/SliceDataConverter( 1048): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-30 11:44:16.729 W/SliceDataConverter( 1048): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-30 11:44:16.731 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+12-30 11:44:16.731 W/SliceDataConverter( 1048): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+12-30 11:44:16.731 W/SliceDataConverter( 1048): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+12-30 11:44:16.746 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+12-30 11:44:16.746 W/SliceDataConverter( 1048): Caused by: java.lang.reflect.InvocationTargetException
+12-30 11:44:16.746 W/SliceDataConverter( 1048): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1048_4,5,main] that has not called Looper.prepare()
+12-30 11:44:16.757 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.telephony.CallsDefaultSubscriptionController
+12-30 11:44:16.757 W/SliceDataConverter( 1048): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.telephony.CallsDefaultSubscriptionController.<init> [class android.content.Context, class java.lang.String]
+12-30 11:44:16.759 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.NetworkProviderSimsCategoryController
+12-30 11:44:16.759 W/SliceDataConverter( 1048): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.NetworkProviderSimsCategoryController.<init> [class android.content.Context, class java.lang.String]
+12-30 11:44:16.762 E/HardwareInfoFeatureProviderImpl( 1048): java.lang.NumberFormatException: For input string: "E"
+12-30 11:44:16.772 E/SystemServiceRegistry( 1048): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-30 11:44:16.784 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.credentials.CredentialManagerPreferenceController
+12-30 11:44:16.784 W/SliceDataConverter( 1048): Caused by: java.lang.reflect.InvocationTargetException
+12-30 11:44:16.784 W/SliceDataConverter( 1048): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1048_4,5,main] that has not called Looper.prepare()
+12-30 11:44:16.805 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController
+12-30 11:44:16.805 W/SliceDataConverter( 1048): Caused by: java.lang.NoSuchMethodException: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController.<init> [class android.content.Context, class java.lang.String]
+12-30 11:44:16.813 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-30 11:44:16.813 W/SliceDataConverter( 1048): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-30 11:44:16.813 W/SliceDataConverter( 1048): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-30 11:44:16.814 W/SliceDataConverter( 1048): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.telephony.CallsDefaultSubscriptionController
+12-30 11:44:16.814 W/SliceDataConverter( 1048): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.telephony.CallsDefaultSubscriptionController.<init> [class android.content.Context, class java.lang.String]
+12-30 11:44:18.505 E/PhenotypeFlagCommitter( 1407): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:18.604 E/PhenotypeFlagCommitter( 1537): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:18.654 E/PhenotypeFlagCommitter( 1407): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:19.246 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.dialershared.directboot#com.google.android.dialer(change count changed - expected 2  but was 1), resolution=null}]
+12-30 11:44:19.486 E/RecoverySnapshotStorage(  519): Error reading snapshot for 10131 from disk
+12-30 11:44:19.486 E/RecoverySnapshotStorage(  519): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10131.xml: open failed: ENOENT (No such file or directory)
+12-30 11:44:19.486 E/RecoverySnapshotStorage(  519): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 11:44:19.620 W/CorpusConfigHelper( 1676): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-30 11:44:19.620 W/CorpusConfigHelper( 1676): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-30 11:44:19.693 E/RecoverySnapshotStorage(  519): Error reading snapshot for 10131 from disk
+12-30 11:44:19.693 E/RecoverySnapshotStorage(  519): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10131.xml: open failed: ENOENT (No such file or directory)
+12-30 11:44:19.693 E/RecoverySnapshotStorage(  519): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 11:44:19.702 E/keystore2(  157):     3: Error::Rc(r#SYSTEM_ERROR)
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-30 11:44:19.703 W/RecoverableKeyStoreGms( 1537): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-30 11:44:19.876 W/CorpusConfigHelper( 1676): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-30 11:44:19.876 W/CorpusConfigHelper( 1676): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-30 11:44:19.978 W/Icing   ( 1537): Failed to get Lockbox signed-in status: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:20.560 W/RcsClientLib( 4343): Error while stopping RCS engine.
+12-30 11:44:20.560 W/RcsClientLib( 4343): java.lang.IllegalStateException: JibeService Not Initialized
+12-30 11:44:20.560 W/RcsClientLib( 4343): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+12-30 11:44:20.560 W/RcsClientLib( 4343): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-30 11:44:20.560 W/RcsClientLib( 4343): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-30 11:44:20.560 W/RcsClientLib( 4343): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-30 11:44:20.560 W/RcsClientLib( 4343): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+12-30 11:44:20.892 E/enyj    ( 1407): java.lang.RuntimeException: ManagedChannel allocation site
+12-30 11:44:21.063 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.inputmethod.latin#com.google.android.inputmethod.latin(change count changed - expected 2  but was 1), resolution=null}]
+12-30 11:44:21.113 W/RcsClientLib( 4343): Error while stopping RCS engine.
+12-30 11:44:21.154 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.apps.messaging.auto#com.google.android.apps.messaging(change count changed - expected 2  but was 1), resolution=null}]
+12-30 11:44:21.170 W/RcsClientLib( 4343): java.lang.IllegalStateException: JibeService Not Initialized
+12-30 11:44:21.170 W/RcsClientLib( 4343): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+12-30 11:44:21.170 W/RcsClientLib( 4343): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-30 11:44:21.170 W/RcsClientLib( 4343): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-30 11:44:21.170 W/RcsClientLib( 4343): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-30 11:44:21.170 W/RcsClientLib( 4343): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+12-30 11:44:21.211 W/AsyncOperation( 1407): OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.playlog.uploader(change count changed - expected 2  but was 1), resolution=null}]
+12-30 11:44:21.226 W/PhenotypeFlagCommitter( 1537): java.util.concurrent.ExecutionException: aard: 29501: Stale snapshot for com.google.android.gms.playlog.uploader(change count changed - expected 2  but was 1)
+12-30 11:44:21.265 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:21.272 W/Icing   ( 1537): Failed to get Lockbox signed-in status: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-30 11:44:21.292 W/Conscrypt( 1407): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 11:44:21.562 E/RecoverySnapshotStorage(  519): Error reading snapshot for 10131 from disk
+12-30 11:44:21.562 E/RecoverySnapshotStorage(  519): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10131.xml: open failed: ENOENT (No such file or directory)
+12-30 11:44:21.562 E/RecoverySnapshotStorage(  519): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
