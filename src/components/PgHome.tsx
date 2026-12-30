@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { Btn, Card, Chips, Empty, Grid, H, Icon, List, Notice, Page, Pill, Row, Stat } from './ui';
+import { Btn, Card, Chips, Dot, Empty, Grid, H, Icon, List, Notice, Page, Pill, Row, Stat } from './ui';
 import { useAuth } from '../lib/auth';
 import { useLoad } from '../lib/useLoad';
-import { C, dshort, inr } from '../lib/theme';
+import { C, Hue, dshort, inr } from '../lib/theme';
 import { appRoute } from '../lib/links';
 
 /** PG Manager home: beds, money due, today's work and shortcuts — the website's PG desk. */
@@ -12,12 +12,13 @@ export function PgHome() {
   const { me, pg, setPg, can } = useAuth();
   const q = useLoad<any>('/pg', { pg: pg || undefined });
   const tiles = [
-    can('residents') && { icon: 'people-outline', label: 'Residents', to: '/pg/residents' },
-    (can('payments') || can('invoices')) && { icon: 'wallet-outline', label: 'Rent', to: '/pg/rent' },
-    can('food') && { icon: 'fast-food-outline', label: 'Food orders', to: '/pg/food-orders', badge: q.data?.food_new },
-    can('food') && { icon: 'restaurant-outline', label: 'Kitchen', to: '/pg/kitchen' },
-    (can('complaints') || can('complaints_own')) && { icon: 'construct-outline', label: 'Complaints', to: '/pg/complaints', badge: q.data?.complaints },
-  ].filter(Boolean) as { icon: any; label: string; to: string; badge?: number }[];
+    can('residents') && { icon: 'people', label: 'Residents', to: '/pg/residents', hue: 'blue' },
+    (can('payments') || can('invoices')) && { icon: 'wallet', label: 'Rent', to: '/pg/rent', hue: 'green' },
+    can('food') && { icon: 'fast-food', label: 'Food orders', to: '/pg/food-orders', badge: q.data?.food_new, hue: 'orange' },
+    can('food') && { icon: 'restaurant', label: 'Kitchen', to: '/pg/kitchen', hue: 'pink' },
+    (can('complaints') || can('complaints_own')) && { icon: 'construct', label: 'Complaints', to: '/pg/complaints', badge: q.data?.complaints, hue: 'violet' },
+    { icon: 'calendar', label: 'Calendar', to: '/calendar', hue: 'teal' },
+  ].filter(Boolean) as { icon: any; label: string; to: string; badge?: number; hue: Hue }[];
 
   if (me?.plan && !me.plan.open && me.user.role !== 'pg_staff' && !me.user.admin) return (
     <View style={{ padding: 16, gap: 12 }}>
@@ -33,18 +34,18 @@ export function PgHome() {
         <Grid>
           {tiles.map(t => (
             <Card key={t.to} onPress={() => router.push(t.to as any)} style={{ width: 104, alignItems: 'center', gap: 6, paddingVertical: 14, paddingHorizontal: 6 }} testID={`tile-${t.label}`}>
-              <View style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: C.red50, alignItems: 'center', justifyContent: 'center' }}><Icon name={t.icon} size={21} color={C.red} /></View>
+              <Dot icon={t.icon} hue={t.hue} size={44} />
               <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13, textAlign: 'center' }}>{t.label}</Text>
-              {t.badge ? <View style={{ position: 'absolute', top: 8, right: 8, backgroundColor: C.yel, borderRadius: 999, paddingHorizontal: 6 }}><Text style={{ fontSize: 11, fontWeight: '800', color: '#3b2c00' }}>{t.badge}</Text></View> : null}
+              {t.badge ? <View style={{ position: 'absolute', top: 8, right: 8, backgroundColor: C.red, borderRadius: 999, paddingHorizontal: 6 }}><Text style={{ fontSize: 11, fontWeight: '800', color: '#fff' }}>{t.badge}</Text></View> : null}
             </Card>
           ))}
         </Grid>
         <Grid>
-          <Stat label="Residents now" value={d.active} />
-          <Stat label="Beds free" value={`${d.beds?.vacant ?? 0} / ${d.beds?.total ?? 0}`} t={d.beds?.vacant ? 'ok' : undefined} />
-          {d.beds?.total ? <Stat label="Occupancy" value={`${Math.round(((d.beds.occupied + d.beds.reserved) / d.beds.total) * 100)}%`} /> : null}
-          {d.kpis ? <Stat label="Collected this month" value={inr(d.kpis.collected)} /> : null}
-          <Stat label="Open complaints" value={d.complaints} t={d.complaints ? 'warn' : undefined} />
+          <Stat label="Residents now" value={d.active} hue="blue" icon="people" />
+          <Stat label="Beds free" value={`${d.beds?.vacant ?? 0} / ${d.beds?.total ?? 0}`} hue="teal" icon="bed" />
+          {d.beds?.total ? <Stat label="Occupancy" value={`${Math.round(((d.beds.occupied + d.beds.reserved) / d.beds.total) * 100)}%`} hue="violet" icon="pie-chart" /> : null}
+          {d.kpis ? <Stat label="Collected this month" value={inr(d.kpis.collected)} hue="green" icon="cash" /> : null}
+          <Stat label="Open complaints" value={d.complaints} hue={d.complaints ? 'orange' : 'navy'} icon="construct" />
         </Grid>
         {d.not_set_up?.length ? <Notice t="warn" text={`${d.not_set_up.length} PG not set up yet — add its rooms and beds on triparro.com and sync.`} /> : null}
         {d.overdue.length || d.due_today.length ? (

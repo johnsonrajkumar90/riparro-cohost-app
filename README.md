@@ -123,3 +123,19 @@ npm run typecheck
     - upload key: `A7:A1:4B:BA:7B:C4:36:87:9C:B7:E9:83:B3:9E:F0:F4:D9:F2:EA:EE`
     - Google Play's app signing key: shown in Play Console → App integrity.
   - **iPhone:** build with `GOOGLE_IOS_CLIENT_ID` set. Without it, the button is hidden on iPhone.
+
+## Colourful design and month calendar (1.3.0)
+
+- **Colours.**
+  - Each part of the app has its own colour: Today red, Bookings blue, Calendar violet, Enquiries orange, PG teal and More navy.
+  - Top cards have a gradient (navy → violet → red), and tiles and menu rows have coloured round icons.
+  - Each booking platform has the same colour everywhere: TripArro red, Airbnb pink, Booking.com blue, Agoda violet, MakeMyTrip/Goibibo orange, resorts amber and others teal.
+  - The colours live in `src/lib/theme.ts` (`P`, `HERO` and `platformHue`).
+- **Calendar tab (full month).**
+  - A Monday-first month grid. Each booking is a coloured bar from check-in to the last night, with the guest's first name, and host blocks are grey.
+  - Up to 3 bars show per day, plus "+N".
+  - Move between months with the arrows, or tap "Today". Filter by place.
+  - The month shows bookings, nights booked and value, with a colour key.
+  - Tap a day to see who arrives, stays and leaves, plus any blocks.
+  - **PG** (PG owners and staff): move-ins, move-outs, rent due and rent paid for the month. Tap one to open the resident or the bill.
+  - Needs Co host v4.14.0 (`GET /api/app/calendar` and `GET /api/app/pg/calendar`).

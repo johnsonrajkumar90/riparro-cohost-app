@@ -3,7 +3,8 @@ import { Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { BookingRow, Booking } from '../../components/rows';
 import { PgHome } from '../../components/PgHome';
-import { Card, Empty, Grid, H, List, Notice, Page, Seg, Stat } from '../../components/ui';
+import { Card, Dot, Empty, Grid, H, Hero, List, Notice, Page, Row, Seg, Stat } from '../../components/ui';
+import { Text as RNText } from 'react-native';
 import { useAuth } from '../../lib/auth';
 import { useLoad } from '../../lib/useLoad';
 import { inr } from '../../lib/theme';
@@ -27,17 +28,28 @@ function StaysDesk() {
         : t === 'staying' ? [section('Staying now', L.staying)] : [section('Coming up', L.upcoming)];
       return (
         <>
-          <View><Text style={{ fontSize: 22, fontWeight: '800', color: '#0e1430' }}>Hello, {me?.user.name.split(' ')[0]}</Text><Text style={{ color: '#6a7090' }}>Front desk for your stays and resorts</Text></View>
+          <Hero title={`Hello, ${me?.user.name.split(' ')[0]} 👋`} sub="Front desk for your stays and resorts">
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 14, flexWrap: 'wrap' }}>
+              {[['Today', d.counts.today, 'today'], ['Staying', d.counts.staying, 'staying'], ['Tomorrow', d.counts.tomorrow, 'tomorrow'], ['Upcoming', d.counts.upcoming, 'upcoming']].map(([l, n, k]) => (
+                <RNText key={k as string} onPress={() => setTab(k as string)} style={{ backgroundColor: 'rgba(255,255,255,.16)', color: '#fff', borderRadius: 12, paddingHorizontal: 11, paddingVertical: 7, fontWeight: '700', fontSize: 13, overflow: 'hidden' }}>
+                  <RNText style={{ fontSize: 17, fontWeight: '800' }}>{n || 0}</RNText>  {l}
+                </RNText>
+              ))}
+            </View>
+          </Hero>
           {!d.connected ? <Notice t="bad" text="Co host can't reach TripArro right now. Pull down to try again." /> : null}
           {d.error ? <Notice t="bad" text={d.error} /> : null}
           <Seg scroll value={t as any} onChange={setTab} items={[{ key: 'today', label: 'Today', count: d.counts.today }, { key: 'staying', label: 'Staying now', count: d.counts.staying }, { key: 'tomorrow', label: 'Tomorrow', count: d.counts.tomorrow }, { key: 'upcoming', label: 'Upcoming', count: d.counts.upcoming }]} />
           {body.some(Boolean) ? body : <Empty icon="sunny-outline" title={t === 'today' ? 'No arrivals or departures today' : 'Nothing here'} text="New bookings on your stays show up here." />}
           {d.ota_missing ? <Notice t="warn" text={`${d.ota_missing} OTA booking${d.ota_missing === 1 ? '' : 's'} need the guest's name or amount.`} /> : null}
           <Grid>
-            <Stat label="Commission this month" value={inr(d.money.month_commission)} />
-            <Stat label="Earned, not paid" value={inr(d.money.earned)} t={d.money.earned ? 'warn' : undefined} />
+            <Stat label="Commission this month" value={inr(d.money.month_commission)} hue="green" icon="trending-up" />
+            <Stat label="Earned, not paid" value={inr(d.money.earned)} hue="amber" icon="hourglass" />
           </Grid>
-          <Card onPress={() => router.push('/finance' as any)}><H sub={`${d.properties.stays} stays · ${d.properties.resorts} resorts${d.properties.channel_errors ? ` · ${d.properties.channel_errors} calendar sync errors` : ''}`}>Finance & reports</H></Card>
+          <Card style={{ paddingVertical: 4 }}>
+            <Row left={<Dot icon="calendar" hue="violet" />} title="Month calendar" sub="Every booking on a full month view" onPress={() => router.push('/calendar' as any)} />
+            <Row left={<Dot icon="stats-chart" hue="green" />} title="Finance & reports" sub={`${d.properties.stays} stays · ${d.properties.resorts} resorts${d.properties.channel_errors ? ` · ${d.properties.channel_errors} calendar sync errors` : ''}`} onPress={() => router.push('/finance' as any)} />
+          </Card>
         </>
       );
     }}</Page>

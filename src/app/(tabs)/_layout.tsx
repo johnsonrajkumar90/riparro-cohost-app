@@ -1,22 +1,30 @@
 import React from 'react';
+import { View } from 'react-native';
 import { Tabs } from 'expo-router/tabs';
 import { Icon } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
-import { C } from '../../lib/theme';
+import { C, P, Hue } from '../../lib/theme';
 
 export default function TabsLayout() {
   const { me } = useAuth();
   const stays = !!me?.features.stays;
   const pg = !!me?.features.pg;
-  const ic = (name: any) => ({ color, size }: { color: any; size: number }) => <Icon name={name} size={size - 2} color={color as string} />;
+  // each tab has its own colour; the chosen tab gets a soft pill behind its icon
+  const ic = (name: string, hue: Hue) => ({ focused }: { focused: boolean }) => (
+    <View style={{ paddingHorizontal: 12, borderRadius: 999, height: 24, justifyContent: 'center', backgroundColor: focused ? P[hue].bg : 'transparent' }}>
+      <Icon name={(focused ? name : name + '-outline') as any} size={19} color={focused ? P[hue].fg : C.mute} />
+    </View>
+  );
+  const tint = (hue: Hue) => ({ tabBarActiveTintColor: P[hue].fg });
   return (
     <Tabs screenOptions={{ headerStyle: { backgroundColor: C.navy8 }, headerTintColor: '#fff', headerTitleStyle: { fontWeight: '700' },
-      tabBarActiveTintColor: C.red, tabBarInactiveTintColor: C.mute, tabBarStyle: { borderTopColor: C.line }, tabBarLabelStyle: { fontWeight: '600' } }}>
-      <Tabs.Screen name="index" options={{ title: stays ? 'Today' : 'PG Manager', tabBarLabel: 'Today', tabBarIcon: ic('today-outline') }} />
-      <Tabs.Screen name="bookings" options={{ title: 'Bookings', tabBarIcon: ic('calendar-outline'), href: stays ? undefined : null }} />
-      <Tabs.Screen name="enquiries" options={{ title: 'Enquiries', tabBarIcon: ic('call-outline'), href: stays ? undefined : null }} />
-      <Tabs.Screen name="pg" options={{ title: 'PG Manager', tabBarLabel: 'PG', tabBarIcon: ic('bed-outline'), href: stays && pg ? undefined : null }} />
-      <Tabs.Screen name="more" options={{ title: 'More', tabBarIcon: ic('menu-outline') }} />
+      tabBarInactiveTintColor: C.mute, tabBarStyle: { borderTopColor: C.line }, tabBarLabelStyle: { fontWeight: '700' } }}>
+      <Tabs.Screen name="index" options={{ title: stays ? 'Today' : 'PG Manager', tabBarLabel: 'Today', tabBarIcon: ic('today', 'red'), ...tint('red') }} />
+      <Tabs.Screen name="bookings" options={{ title: 'Bookings', tabBarIcon: ic('bookmarks', 'blue'), href: stays ? undefined : null, ...tint('blue') }} />
+      <Tabs.Screen name="calendar" options={{ title: 'Calendar', tabBarIcon: ic('calendar', 'violet'), href: stays || pg ? undefined : null, ...tint('violet') }} />
+      <Tabs.Screen name="enquiries" options={{ title: 'Enquiries', tabBarIcon: ic('call', 'orange'), href: stays ? undefined : null, ...tint('orange') }} />
+      <Tabs.Screen name="pg" options={{ title: 'PG Manager', tabBarLabel: 'PG', tabBarIcon: ic('bed', 'teal'), href: stays && pg ? undefined : null, ...tint('teal') }} />
+      <Tabs.Screen name="more" options={{ title: 'More', tabBarIcon: ic('grid', 'navy'), ...tint('navy') }} />
     </Tabs>
   );
 }

@@ -1,7 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle, StyleProp, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { C, R, tone } from '../lib/theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { C, R, tone, P, Hue, HERO } from '../lib/theme';
 
 export const Icon = Ionicons;
 
@@ -69,9 +70,9 @@ export function Seg<K extends string>({ items, value, onChange, scroll }: { item
     const on = it.key === value;
     return (
       <Pressable key={it.key} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(it.key)}
-        style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 10, backgroundColor: on ? C.navy8 : 'transparent', flexDirection: 'row', alignItems: 'center', gap: 6, flexGrow: scroll ? 0 : 1, justifyContent: 'center' }}>
+        style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 10, backgroundColor: on ? C.red : 'transparent', flexDirection: 'row', alignItems: 'center', gap: 6, flexGrow: scroll ? 0 : 1, justifyContent: 'center' }}>
         <Text style={{ color: on ? '#fff' : C.ink2, fontWeight: '700', fontSize: 13 }}>{it.label}</Text>
-        {it.count ? <View style={{ backgroundColor: on ? C.yel : C.navy100, borderRadius: 999, paddingHorizontal: 6 }}><Text style={{ fontSize: 11, fontWeight: '800', color: on ? '#3b2c00' : C.ink2 }}>{it.count}</Text></View> : null}
+        {it.count ? <View style={{ backgroundColor: on ? '#fff' : P.red.bg, borderRadius: 999, paddingHorizontal: 6 }}><Text style={{ fontSize: 11, fontWeight: '800', color: P.red.fg }}>{it.count}</Text></View> : null}
       </Pressable>
     );
   });
@@ -86,8 +87,8 @@ export function Chips({ items, value, onChange }: { items: { key: string; label:
         const on = it.key === value;
         return (
           <Pressable key={it.key} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => onChange(it.key)}
-            style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? C.navy8 : C.navy50 }}>
-            <Text style={{ color: on ? '#fff' : C.ink2, fontWeight: '600', fontSize: 13 }}>{it.label}</Text>
+            style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? P.violet.fg : P.violet.bg }}>
+            <Text style={{ color: on ? '#fff' : P.violet.fg, fontWeight: '700', fontSize: 13 }}>{it.label}</Text>
           </Pressable>
         );
       })}
@@ -116,13 +117,39 @@ export function List<X>({ items, render, keyOf }: { items: X[]; render: (x: X) =
   return <>{items.map((x, i) => <React.Fragment key={keyOf(x)}>{i > 0 ? <Sep /> : null}{render(x)}</React.Fragment>)}</>;
 }
 
-export function Stat({ label, value, t }: { label: string; value: React.ReactNode; t?: string }) {
-  const fg = t ? (tone[t] || tone.muted)[1] : C.ink;
+export function Stat({ label, value, t, hue, icon }: { label: string; value: React.ReactNode; t?: string; hue?: Hue; icon?: any }) {
+  const h = hue ? P[hue] : null;
+  const fg = h ? h.fg : t ? (tone[t] || tone.muted)[1] : C.ink;
   return (
-    <View style={[s.card, { flex: 1, minWidth: 140, paddingVertical: 14 }]}>
-      <Text style={{ color: C.mute, fontSize: 12.5, fontWeight: '600' }}>{label}</Text>
-      <Text style={{ color: fg, fontSize: 22, fontWeight: '800', marginTop: 2 }}>{value}</Text>
+    <View style={[s.card, { flex: 1, minWidth: 140, paddingVertical: 14, overflow: 'hidden' }, h && { backgroundColor: '#fff', borderLeftWidth: 4, borderLeftColor: h.fg }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        {h && icon ? <View style={{ width: 28, height: 28, borderRadius: 9, backgroundColor: h.bg, alignItems: 'center', justifyContent: 'center' }}><Icon name={icon} size={15} color={h.fg} /></View> : null}
+        <Text style={{ color: C.mute, fontSize: 12.5, fontWeight: '600', flex: 1 }} numberOfLines={2}>{label}</Text>
+      </View>
+      <Text style={{ color: fg, fontSize: 22, fontWeight: '800', marginTop: 6 }}>{value}</Text>
     </View>
+  );
+}
+
+/** A coloured round icon (menu rows, tiles). */
+export function Dot({ icon, hue, size = 40 }: { icon: any; hue: Hue; size?: number }) {
+  return (
+    <LinearGradient colors={P[hue].g as any} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ width: size, height: size, borderRadius: size * 0.32, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={icon} size={size * 0.5} color="#fff" />
+    </LinearGradient>
+  );
+}
+
+/** The colourful top card: gradient, title, line and children (chips, numbers). */
+export function Hero({ title, sub, children, colors }: { title: string; sub?: string; children?: React.ReactNode; colors?: readonly string[] }) {
+  return (
+    <LinearGradient colors={(colors || HERO) as any} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: 18, overflow: 'hidden' }}>
+      <View style={{ position: 'absolute', right: -40, top: -50, width: 160, height: 160, borderRadius: 80, backgroundColor: 'rgba(255,255,255,.08)' }} />
+      <View style={{ position: 'absolute', right: 40, bottom: -70, width: 140, height: 140, borderRadius: 70, backgroundColor: 'rgba(255,255,255,.06)' }} />
+      <Text style={{ color: '#fff', fontSize: 22, fontWeight: '800', letterSpacing: -0.3 }}>{title}</Text>
+      {sub ? <Text style={{ color: 'rgba(255,255,255,.78)', marginTop: 2 }}>{sub}</Text> : null}
+      {children}
+    </LinearGradient>
   );
 }
 
@@ -162,7 +189,7 @@ export function Page<Dt>({ q, children }: { q: { data: Dt | null; error: string 
 }
 
 export const s = StyleSheet.create({
-  card: { backgroundColor: C.card, borderRadius: R.card, padding: 16, shadowColor: '#0e1430', shadowOpacity: 0.05, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
+  card: { backgroundColor: C.card, borderRadius: R.card, padding: 16, shadowColor: '#3b2a8a', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   h: { fontSize: 18, fontWeight: '800', color: C.ink, letterSpacing: -0.2 },
   sub: { color: C.mute, fontSize: 13, marginTop: 1 },
 });
