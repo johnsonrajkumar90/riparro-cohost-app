@@ -177,3 +177,10 @@ npm run typecheck
 - **PG enquiries:** tapping a row selects it, and the phone icon calls the student. The full enquiry page for PGs is still on the website.
 - Needs website v4.14.1.
 - **Add to Finance** on the booking screen, when the booking isn't in Finance yet. It also works for checked-out bookings that TripArro still marks "awaiting payment" (needs website v4.14.2).
+
+## Enquiries tabs (1.4.1)
+
+Stay and PG enquiries open on **To call** (only *New* enquiries nobody has contacted). An enquiry marked contacted — one by one
+or with bulk select — or moved to another stage leaves *To call* and shows under **In progress**. Then come *Due* and one tab per
+stage. Needs Smart Service v4.15.0 or later (the `active` stage).
+
