@@ -200,3 +200,12 @@ v4.15.1 or later.
 - **Host accounts:** a host whose stays a co-host runs sees *Co-host commission on your stays* in place of *Your commission*,
   plus a third bar for it.
 - Needs Smart Service v4.15.2 or later.
+
+## Admit: room map (1.4.1)
+
+The Admit screen picks the bed on a room map, floor by floor (`src/components/RoomMap.tsx`):
+- each room is a card with its free count;
+- each bed is a tile: green = free, with the rent; yellow = reserved; grey = taken, and can't be tapped;
+- the picked bed gets a red outline and a ✓, and its rent fills the Rent box.
+
+There is no "Link My PG" toggle: "My PG" on triparro.com is always linked automatically. Needs Smart Service v4.16.0 or later.
