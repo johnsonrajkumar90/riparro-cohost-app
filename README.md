@@ -184,3 +184,10 @@ Stay and PG enquiries open on **To call** (only *New* enquiries nobody has conta
 or with bulk select — or moved to another stage leaves *To call* and shows under **In progress**. Then come *Due* and one tab per
 stage. Needs Smart Service v4.15.0 or later (the `active` stage).
 
+
+## Commission on the booking screen (1.4.1)
+
+The booking screen shows **Your commission** for your own rows. For a booking on a stay you host that a co-host runs, it shows
+**Commission · {co-host} (your stay)**: that commission is the co-host's and is on your host bill. "Add to Finance" only
+appears when the booking really isn't in Finance (a booking stored once for the stay's co-host counts). Needs Smart Service
+v4.15.1 or later.
