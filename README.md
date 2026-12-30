@@ -169,3 +169,10 @@ npm run typecheck
   - **TripArro inbox:** confirm or decline visits, mark visited or moved in, and accept or decline My PG requests.
   - **Roll call**, **Visitors** and **Notices** (residents get the notice in their app).
 - **Students:** a new food menu design: a meal switcher with icons, dish cards with big photos, veg / non-veg marks, an "Eating this meal" switch and "Coming up".
+
+## Enquiries: bulk select (1.4.1)
+
+- **The Enquiries tab** has **PG enquiries** and **Stay enquiries** (both appear when you have both). PG owners see PG enquiries first.
+- **Select several:** long-press a row, or tap **Select**, then tap more rows (or "Select all"). A bar at the bottom offers **Mark contacted** or **Move to…** a stage. **Lost** asks why.
+- **PG enquiries:** tapping a row selects it, and the phone icon calls the student. The full enquiry page for PGs is still on the website.
+- Needs website v4.14.1.

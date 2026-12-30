@@ -6,7 +6,7 @@ import { useAuth } from '../../lib/auth';
 import { C, P, Hue } from '../../lib/theme';
 
 export default function TabsLayout() {
-  const { me } = useAuth();
+  const { me, can } = useAuth();
   const stays = !!me?.features.stays;
   const pg = !!me?.features.pg;
   const pgFirst = me?.home === 'pg'; // PG owners: PG Manager is the first tab
@@ -23,7 +23,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" options={{ title: pgFirst || !stays ? 'PG Manager' : 'Today', tabBarLabel: pgFirst || !stays ? 'PG' : 'Today', tabBarIcon: ic(pgFirst || !stays ? 'bed' : 'today', pgFirst || !stays ? 'teal' : 'red'), ...tint(pgFirst || !stays ? 'teal' : 'red') }} />
       <Tabs.Screen name="bookings" options={{ title: 'Bookings', tabBarIcon: ic('bookmarks', 'blue'), href: stays ? undefined : null, ...tint('blue') }} />
       <Tabs.Screen name="calendar" options={{ title: 'Calendar', tabBarIcon: ic('calendar', 'violet'), href: stays || pg ? undefined : null, ...tint('violet') }} />
-      <Tabs.Screen name="enquiries" options={{ title: 'Enquiries', tabBarIcon: ic('call', 'orange'), href: stays ? undefined : null, ...tint('orange') }} />
+      <Tabs.Screen name="enquiries" options={{ title: 'Enquiries', tabBarIcon: ic('call', 'orange'), href: stays || (pg && can('enquiries')) ? undefined : null, ...tint('orange') }} />
       <Tabs.Screen name="pg" options={{ title: pgFirst ? 'Stays' : 'PG Manager', tabBarLabel: pgFirst ? 'Stays' : 'PG', tabBarIcon: ic(pgFirst ? 'home' : 'bed', pgFirst ? 'red' : 'teal'), href: stays && pg ? undefined : null, ...tint(pgFirst ? 'red' : 'teal') }} />
       <Tabs.Screen name="more" options={{ title: 'More', tabBarIcon: ic('grid', 'navy'), ...tint('navy') }} />
     </Tabs>
