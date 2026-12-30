@@ -157,7 +157,7 @@ npm run typecheck
 
 ## TripArro Smart Service (1.4.0)
 
-- **The app is now "TripArro Smart Service"**, for Co Host · PG Manager · Students, with the new icon: a white house with a yellow spark on the navy → violet → red gradient.
+- **The app is now "TripArro Smart Service"**, for Co Host · PG Manager · Students, with the new icon: three linked circles (Co Host, PG Manager, Students) on the navy → violet → red gradient.
   - The Android package stays `com.triparro.cohost`, because Google Play doesn't allow changing it.
   - The home-screen label may be shortened by the phone.
 - **PG owners open on PG Manager.** Their stays desk is the "Stays" tab.
