@@ -154,3 +154,18 @@ npm run typecheck
 - **Everything stays inside the app.** A UPI app or the phone dialer opens only when the student taps those buttons.
 - Needs Co host v4.14.0.
 - **PG owners:** "Plan & pay" is now a tile on the PG home too (the PG plan and Sponsored with Razorpay checkout, as in More).
+
+## TripArro Smart Service (1.4.0)
+
+- **The app is now "TripArro Smart Service"**, for Co Host · PG Manager · Students, with the new icon: a white house with a yellow spark on the navy → violet → red gradient.
+  - The Android package stays `com.triparro.cohost`, because Google Play doesn't allow changing it.
+  - The home-screen label may be shortened by the phone.
+- **PG owners open on PG Manager.** Their stays desk is the "Stays" tab.
+- **New PG owner screens** (tiles on the PG home, and in More):
+  - **Finance:** collected, expenses and operating surplus, with a 6-month chart.
+  - **Reports:** every website report on screen, shared as a PDF or Excel file from the phone.
+  - **Expenses:** add one, with a bill photo; delete one.
+  - **Admit resident:** bed, rent, deposit, food and details. With the student's email, they can sign in to the app straight away.
+  - **TripArro inbox:** confirm or decline visits, mark visited or moved in, and accept or decline My PG requests.
+  - **Roll call**, **Visitors** and **Notices** (residents get the notice in their app).
+- **Students:** a new food menu design: a meal switcher with icons, dish cards with big photos, veg / non-veg marks, an "Eating this meal" switch and "Coming up".

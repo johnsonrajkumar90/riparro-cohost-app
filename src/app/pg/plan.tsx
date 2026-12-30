@@ -16,7 +16,7 @@ const ST: Record<string, string> = { active: 'ok', pending: 'warn', paid: 'ok', 
 const perks = (p: any): string[] => {
   const out: string[] = [];
   const has = (x: RegExp) => out.some(o => x.test(o));
-  for (const f of [p.cohost && 'PG Manager in Co host', p.leads && 'Student leads', p.sponsored_days && `${p.sponsored_days} days Sponsored`, ...(p.features || [])]) {
+  for (const f of [p.cohost && 'PG Manager in Smart Service', p.leads && 'Student leads', p.sponsored_days && `${p.sponsored_days} days Sponsored`, ...(p.features || [])]) {
     if (!f) continue;
     const t = String(f).trim();
     if (/pg manager/i.test(t) && has(/pg manager/i)) continue;

@@ -6,9 +6,9 @@ export type PayResult = { ok: true; message: string; data: any } | { ok: false; 
 
 /**
  * Razorpay's own checkout (UPI apps, cards, net banking, wallets) inside the app.
- * 1. Co host makes the Razorpay order (amount from Co host / TripArro, never from the app).
+ * 1. Smart Service makes the Razorpay order (amount from Smart Service / TripArro, never from the app).
  * 2. The customer pays in Razorpay's screen.
- * 3. Co host checks Razorpay's signature and the amount with Razorpay, then records the payment.
+ * 3. Smart Service checks Razorpay's signature and the amount with Razorpay, then records the payment.
  */
 export async function payWithRazorpay(orderPath: string, donePath: string): Promise<PayResult> {
   let o: any;

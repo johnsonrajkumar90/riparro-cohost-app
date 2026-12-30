@@ -33,7 +33,7 @@ export default function Alerts() {
               <Switch value={on} onValueChange={toggle} trackColor={{ true: C.red }} accessibilityLabel="Alerts on this phone" />
             </View>
             {why ? <Notice t="warn" text={why} /> : null}
-            {!d.ready ? <Notice t="warn" text="Alerts aren't set up in Co host yet (Admin → Settings → Firebase). Ask TripArro." /> : null}
+            {!d.ready ? <Notice t="warn" text="Alerts aren't set up in Smart Service yet (Admin → Settings → Firebase). Ask TripArro." /> : null}
             <Btn small kind="ghost" icon="paper-plane-outline" title="Send me a test alert" busy={busy} onPress={test} />
             {Platform.OS === 'web' ? <T mute>Alerts work in the Android and iPhone app.</T> : null}
           </Card>

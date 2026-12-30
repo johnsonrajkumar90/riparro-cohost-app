@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import { GoogleSignin, isErrorWithCode, statusCodes } from '@react-native-google-signin/google-signin';
 
-// "Continue with Google": the phone's Google account picker (no web page). Co host checks the ID token on the server.
+// "Continue with Google": the phone's Google account picker (no web page). Smart Service checks the ID token on the server.
 // Android: needs an Android OAuth client (package com.triparro.cohost + the upload key's and Play signing key's SHA-1)
 // in the same Google Cloud project as the web client ID. iPhone: needs the iOS client ID at build time (GOOGLE_IOS_CLIENT_ID).
 export const googleSupported = Platform.OS === 'android' || !!(Constants.expoConfig?.extra as any)?.googleIos;

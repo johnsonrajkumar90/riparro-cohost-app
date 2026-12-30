@@ -182,10 +182,10 @@ export function Notice({ text, t = 'info', onRetry }: { text: string; t?: string
 }
 
 /** Loading / error wrapper for a loaded page. */
-export function Page<Dt>({ q, children }: { q: { data: Dt | null; error: string | null; loading: boolean; refreshing: boolean; pull: () => void; reload: () => void }; children: (d: Dt) => React.ReactNode }) {
-  if (q.loading && !q.data) return <Loading />;
-  if (!q.data) return <Screen onRefresh={q.pull} refreshing={q.refreshing}><Notice t="bad" text={q.error || 'Could not load.'} onRetry={q.reload} /></Screen>;
-  return <Screen onRefresh={q.pull} refreshing={q.refreshing}>{q.error ? <Notice t="bad" text={q.error} onRetry={q.reload} /> : null}{children(q.data)}</Screen>;
+export function Page<Dt>({ q, children, top }: { q: { data: Dt | null; error: string | null; loading: boolean; refreshing: boolean; pull: () => void; reload: () => void }; children: (d: Dt) => React.ReactNode; top?: React.ReactNode }) {
+  if (q.loading && !q.data && !top) return <Loading />;
+  if (!q.data) return <Screen onRefresh={q.pull} refreshing={q.refreshing}>{top}{q.loading ? <Loading /> : <Notice t="bad" text={q.error || 'Could not load.'} onRetry={q.reload} />}</Screen>;
+  return <Screen onRefresh={q.pull} refreshing={q.refreshing}>{top}{q.error ? <Notice t="bad" text={q.error} onRetry={q.reload} /> : null}{children(q.data)}</Screen>;
 }
 
 export const s = StyleSheet.create({

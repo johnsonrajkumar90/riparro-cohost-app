@@ -73,7 +73,7 @@ export default function Forgot() {
         <Btn title="Save new password" onPress={save} busy={busy} testID="save" style={{ height: 52, borderRadius: 14 }} />
       </View>
       <Pressable onPress={send} disabled={busy} hitSlop={8} style={{ marginTop: 18, alignSelf: 'center' }} testID="resend"><Text style={{ color: C.red, fontWeight: '700' }}>Send a new code</Text></Pressable>
-      <Text style={{ color: C.mute, fontSize: 12.5, textAlign: 'center', marginTop: 12 }}>Saving signs you out of the Co host app on every phone.</Text>
+      <Text style={{ color: C.mute, fontSize: 12.5, textAlign: 'center', marginTop: 12 }}>Saving signs you out of the Smart Service app on every phone.</Text>
     </AuthShell>
   );
 }

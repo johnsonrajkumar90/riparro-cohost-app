@@ -1,4 +1,4 @@
-// Co host web design tokens (public/assets/cohost.css). Swap here when the app design arrives.
+// Smart Service web design tokens (public/assets/cohost.css). Swap here when the app design arrives.
 export const C = {
   navy9: '#0b1029', navy8: '#131a3d', navy7: '#1d2652', navy6: '#2a3570', navy50: '#eef1f9', navy100: '#dfe4f3',
   red: '#d3122f', redD: '#ad0d26', red50: '#fff1f3',

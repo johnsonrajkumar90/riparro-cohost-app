@@ -5,7 +5,7 @@ import { pushOff, pushOn } from './push';
 
 export type Me = {
   user: { id: number; name: string; email: string; role: string; staff_role: string | null; admin: boolean };
-  features: { stays: boolean; pg: boolean; admin: boolean; student?: boolean };
+  features: { stays: boolean; pg: boolean; admin: boolean; student?: boolean }; home?: 'pg' | 'stays';
   pg_permissions: string[];
   pgs: { id: number; title: string; city: string | null }[];
   plan: { open: boolean; trial: boolean; name: string | null; leads: boolean } | null;
@@ -52,7 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { device: Device.modelName || Platform.OS, platform: Platform.OS };
   };
   const signIn = async (email: string, password: string) => finish(await api<Me & { token: string }>('/login', { body: { email, password, ...device() } }));
-  /** "Continue with Google": Google's ID token from the phone; Co host checks it and signs in the matching account. */
+  /** "Continue with Google": Google's ID token from the phone; Smart Service checks it and signs in the matching account. */
   const signInGoogle = async (idToken: string) => finish(await api<Me & { token: string }>('/login/google', { body: { id_token: idToken, ...device() } }));
   const finish = async (r: Me & { token: string }) => {
     setToken(r.token); await store.set('cohost.token', r.token);

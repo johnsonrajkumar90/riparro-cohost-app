@@ -14,7 +14,15 @@ export default function More() {
     me.user.role !== 'pg_staff' && { icon: 'map', hue: 'sky', title: 'Map', sub: 'Your stays, resorts and PGs on Google Maps', to: '/map' },
     me.features.stays && !me.user.admin && { icon: 'receipt', hue: 'orange', title: 'Bills to pay', sub: 'Pay your co-host\'s bills with Razorpay', to: '/bills' },
     me.features.pg && me.user.role !== 'pg_staff' && !me.user.admin && { icon: 'ribbon', hue: 'amber', title: 'PG plan & Sponsored', sub: 'Renew or upgrade with Razorpay', to: '/pg/plan' },
+    me.features.pg && can('profit') && { icon: 'trending-up', hue: 'green', title: 'PG finance', sub: 'Collected, expenses, surplus', to: '/pg/finance' },
+    me.features.pg && can('reports') && { icon: 'document-text', hue: 'navy', title: 'PG reports', sub: 'Share as PDF or Excel', to: '/pg/reports' },
     me.features.pg && can('residents') && { icon: 'people', hue: 'blue', title: 'Residents', sub: 'PG Manager', to: '/pg/residents' },
+    me.features.pg && can('residents') && { icon: 'person-add', hue: 'red', title: 'Admit a resident', sub: 'Bed, rent, deposit, food', to: '/pg/admit' },
+    me.features.pg && can('inbox') && { icon: 'mail-unread', hue: 'sky', title: 'TripArro inbox', sub: 'Visit and My PG requests', to: '/pg/inbox' },
+    me.features.pg && can('expenses') && { icon: 'receipt', hue: 'orange', title: 'Expenses', sub: 'Add bills and spending', to: '/pg/expenses' },
+    me.features.pg && can('notices') && { icon: 'megaphone', hue: 'violet', title: 'Notices', sub: 'Tell your residents', to: '/pg/notices' },
+    me.features.pg && can('attendance') && { icon: 'checkmark-done', hue: 'teal', title: 'Roll call', sub: 'Tonight\'s attendance', to: '/pg/attendance' },
+    me.features.pg && can('visitors') && { icon: 'person', hue: 'sky', title: 'Visitors', sub: 'Who is inside', to: '/pg/visitors' },
     me.features.pg && (can('payments') || can('invoices')) && { icon: 'wallet', hue: 'green', title: 'Rent', sub: 'Bills and payments', to: '/pg/rent' },
     me.features.pg && can('food') && { icon: 'fast-food', hue: 'orange', title: 'Food orders', sub: 'Orders from residents', to: '/pg/food-orders' },
     me.features.pg && can('food') && { icon: 'restaurant', hue: 'pink', title: 'Kitchen', sub: 'How many to cook', to: '/pg/kitchen' },
@@ -34,7 +42,7 @@ export default function More() {
         <Row left={<Icon name="log-out-outline" size={22} color={C.bad} />} title={<Text style={{ color: C.bad, fontWeight: '700', fontSize: 15 }}>Sign out</Text>} testID="signout"
           onPress={async () => { if (await ask('Sign out?', 'You can sign in again with the same email and password.', 'Sign out')) await signOut(); }} />
       </Card>
-      <T mute style={{ textAlign: 'center' }}>TripArro Co host app 1.4.0 · Co host {me.version}</T>
+      <T mute style={{ textAlign: 'center' }}>TripArro Smart Service app 1.4.0 · Smart Service {me.version}</T>
     </Screen>
   );
 }

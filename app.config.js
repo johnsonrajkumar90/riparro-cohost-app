@@ -1,7 +1,7 @@
 // Build-time settings that depend on files and keys you add (see README):
 //  - google-services.json / GoogleService-Info.plist (TripArro's Firebase project) → push alerts;
 //  - GOOGLE_MAPS_ANDROID_KEY / GOOGLE_MAPS_IOS_KEY → Google Maps (iPhone uses Apple Maps without an iOS key);
-//  - API_URL → another Co host address; ANDROID_VERSION_CODE → the Play build number.
+//  - API_URL → another Smart Service address; ANDROID_VERSION_CODE → the Play build number.
 const fs = require('fs');
 module.exports = ({ config }) => {
   const plugins = [...config.plugins];

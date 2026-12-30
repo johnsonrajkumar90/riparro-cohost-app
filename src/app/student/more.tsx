@@ -81,7 +81,7 @@ export default function StudentMore() {
           <Row left={<Dot icon="log-out" hue="red" size={38} />} title={<Text style={{ color: C.bad, fontWeight: '700', fontSize: 15 }}>Sign out</Text>} testID="signout"
             onPress={async () => { if (await ask('Sign out?', 'You can sign in again with the same email and password.', 'Sign out')) await signOut(); }} />
         </Card>
-        <T mute style={{ textAlign: 'center' }}>TripArro Co host app 1.4.0 · Co host {me?.version}</T>
+        <T mute style={{ textAlign: 'center' }}>TripArro Smart Service app 1.4.0 · Smart Service {me?.version}</T>
       </>
     )}</Page>
   );

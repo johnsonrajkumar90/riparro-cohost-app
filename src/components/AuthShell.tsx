@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, TextInputProps, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, TextInputProps, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from './ui';
 import { C } from '../lib/theme';
@@ -14,13 +14,16 @@ export function AuthShell({ title, sub, children, top, compact }: { title: strin
           <View style={{ position: 'absolute', right: -90, top: insets.top + 40, width: 230, height: 230, borderRadius: 115, borderWidth: 38, borderColor: 'rgba(211,18,47,.18)' }} />
           <View style={{ position: 'absolute', left: -60, top: -60, width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(42,53,112,.55)' }} />
           {top}
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <View style={{ backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 7 }}><Text style={{ color: C.red, fontWeight: '800', fontSize: 19, letterSpacing: -0.4 }}>TripArro</Text></View>
-            <View style={{ borderWidth: 1, borderColor: 'rgba(247,181,0,.5)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}><Text style={{ color: C.yel, fontWeight: '800', fontSize: 11, letterSpacing: 1.2 }}>CO HOST</Text></View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 11 }}>
+            <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44, borderRadius: 13 }} />
+            <View>
+              <Text style={{ color: '#fff', fontWeight: '800', fontSize: 21, letterSpacing: -0.4 }}>TripArro</Text>
+              <Text style={{ color: C.yel, fontWeight: '800', fontSize: 10.5, letterSpacing: 2 }}>SMART SERVICE</Text>
+            </View>
           </View>
           {!compact ? <>
-            <Text style={{ color: C.yel, fontWeight: '700', fontSize: 13, marginTop: 30 }}>For hosts, co-hosts and PG owners</Text>
-            <Text style={{ color: '#fff', fontSize: 27, fontWeight: '800', letterSpacing: -0.6, lineHeight: 33, marginTop: 6 }}>Every stay and every PG bed, in your pocket.</Text>
+            <Text style={{ color: C.yel, fontWeight: '700', fontSize: 13, marginTop: 28 }}>For Co Host · PG Manager · Students</Text>
+            <Text style={{ color: '#fff', fontSize: 26, fontWeight: '800', letterSpacing: -0.6, lineHeight: 32, marginTop: 6 }}>Stays, PG hostels and student life — in your pocket.</Text>
           </> : null}
         </View>
         <View style={{ flex: 1, backgroundColor: '#fff', marginTop: -30, borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 24, paddingTop: 28, paddingBottom: insets.bottom + 24 }}>

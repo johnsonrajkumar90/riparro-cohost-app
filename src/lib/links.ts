@@ -1,4 +1,4 @@
-// A Co host website address (from an alert) → the app screen that shows the same thing. Unknown pages open the home tab.
+// A Smart Service website address (from an alert) → the app screen that shows the same thing. Unknown pages open the home tab.
 export function appRoute(url?: string | null): string {
   if (!url) return '/';
   let path = url;

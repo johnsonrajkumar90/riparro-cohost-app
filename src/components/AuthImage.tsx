@@ -3,7 +3,7 @@ import { Image, ImageStyle, StyleProp } from 'react-native';
 import { SITE } from '../lib/api';
 import { store } from '../lib/store';
 
-/** A private picture from Co host (payment proof, complaint photo), loaded with the sign-in token. */
+/** A private picture from Smart Service (payment proof, complaint photo), loaded with the sign-in token. */
 export function AuthImage({ path, style }: { path: string; style?: StyleProp<ImageStyle> }) {
   const [token, setToken] = React.useState<string | null>(null);
   React.useEffect(() => { store.get('cohost.token').then(setToken); }, []);

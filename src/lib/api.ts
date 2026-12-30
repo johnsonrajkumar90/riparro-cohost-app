@@ -7,6 +7,7 @@ export const SITE = (process.env.EXPO_PUBLIC_API_URL || fromConfig || 'https://m
 let token: string | null = null;
 let onSignedOut: (() => void) | null = null;
 export const setToken = (t: string | null) => { token = t; };
+export const getToken = () => token;
 export const loadToken = async () => (token = await store.get('cohost.token'));
 export const listenSignedOut = (fn: () => void) => { onSignedOut = fn; };
 
@@ -27,13 +28,13 @@ export async function api<T = any>(path: string, opt: { method?: string; body?: 
       body: opt.body ? (isForm ? opt.body : JSON.stringify(opt.body)) : undefined,
     });
   } catch {
-    throw new ApiError('No internet connection, or Co host can\'t be reached. Try again.', 0);
+    throw new ApiError('No internet connection, or Smart Service can\'t be reached. Try again.', 0);
   }
   let data: any = null;
   try { data = await res.json(); } catch { data = null; }
   if (!res.ok) {
     if (res.status === 401 && path !== '/login') { onSignedOut?.(); }
-    const msg = data?.message || (res.status === 429 ? 'Too many tries. Please wait a minute.' : res.status >= 500 ? 'Something went wrong on Co host. Please try again.' : 'Something went wrong.');
+    const msg = data?.message || (res.status === 429 ? 'Too many tries. Please wait a minute.' : res.status >= 500 ? 'Something went wrong on Smart Service. Please try again.' : 'Something went wrong.');
     throw new ApiError(msg, res.status, data?.errors);
   }
   return data as T;
