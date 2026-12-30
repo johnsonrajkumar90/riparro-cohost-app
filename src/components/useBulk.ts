@@ -4,14 +4,17 @@ import { useFlash } from '../lib/flash';
 import { ask } from '../lib/confirm';
 
 /** Selection + the bulk call (POST path with ids, do = contacted | stage). */
-export function useBulk(path: string, reload: () => void) {
+export function useBulk(path: string, reload: () => void, onContacted?: () => void) {
   const flash = useFlash();
   const [sel, setSel] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const toggle = (id: number) => setSel(s => (s.includes(id) ? s.filter(x => x !== id) : [...s, id]));
   const run = async (body: any) => {
     setBusy(true);
-    try { const r = await api<{ message: string }>(path, { body: { ids: sel, ...body } }); flash(r.message); setSel([]); reload(); }
+    try {
+      const r = await api<{ message: string }>(path, { body: { ids: sel, ...body } }); flash(r.message); setSel([]);
+      if (body.do === 'contacted' && onContacted) onContacted(); else reload(); // marked contacted: open the Contacted tab
+    }
     catch (e: any) { flash(e?.message || 'Could not change them.', false); } finally { setBusy(false); }
   };
   return {

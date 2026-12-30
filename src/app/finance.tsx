@@ -16,7 +16,7 @@ export default function Finance() {
     <>
       <Stack.Screen options={{ title: 'Finance & reports' }} />
       <Page q={q}>{d => {
-        const max = Math.max(1, ...d.chart.map((c: any) => c.value));
+        const max = Math.max(1, ...d.chart.map((c: any) => Math.max(c.income ?? 0, c.value)));
         return (
           <>
             <Chips items={PERIODS} value={d.period} onChange={k => { setPeriod(k); setPage(1); }} />
@@ -28,13 +28,28 @@ export default function Finance() {
             </Grid>
             {d.rates ? <T mute>Your rates: OTA {d.rates.ota}% · management {d.rates.management}% of the stay amount, after the guest checks out.</T> : null}
             <Card>
-              <H sub="By check-out month">Commission, last 6 months</H>
-              <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8, height: 120, marginTop: 12 }}>
+              <H sub="By check-out month · stay amount, TripArro fees left out">Income & commission, last 6 months</H>
+              <View style={{ flexDirection: 'row', gap: 14, marginTop: 6 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: C.navy6 }} /><T mute>Income</T></View>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: C.red }} /><T mute>Commission</T></View>
+              </View>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8, height: 120, marginTop: 10 }}>
                 {d.chart.map((c: any) => (
                   <View key={c.label} style={{ flex: 1, alignItems: 'center', gap: 4 }}>
-                    <Text style={{ fontSize: 10.5, color: C.mute }}>{c.value ? inr(c.value) : ''}</Text>
-                    <View style={{ width: '70%', height: Math.max(3, (c.value / max) * 80), backgroundColor: c.value ? C.red : C.line, borderRadius: 6 }} />
+                    <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 3, height: 90 }}>
+                      <View style={{ width: 11, height: c.income ? Math.max(3, (c.income / max) * 90) : 2, backgroundColor: c.income ? C.navy6 : C.line, borderRadius: 4 }} />
+                      <View style={{ width: 11, height: c.value ? Math.max(3, (c.value / max) * 90) : 2, backgroundColor: c.value ? C.red : C.line, borderRadius: 4 }} />
+                    </View>
                     <Text style={{ fontSize: 12, color: C.ink2, fontWeight: '600' }}>{c.label}</Text>
+                  </View>
+                ))}
+              </View>
+              <View style={{ marginTop: 10 }}>
+                {[...d.chart].reverse().map((c: any) => (
+                  <View key={'r' + c.label} style={{ flexDirection: 'row', paddingVertical: 6, borderTopWidth: 1, borderTopColor: C.line }}>
+                    <Text style={{ flex: 1, color: c.bookings ? C.ink : C.mute, fontWeight: '600' }}>{c.label} {c.year ?? ''}</Text>
+                    <Text style={{ width: 96, textAlign: 'right', color: c.bookings ? C.ink : C.mute }}>{inr(c.income ?? 0)}</Text>
+                    <Text style={{ width: 90, textAlign: 'right', color: c.value ? C.red : C.mute, fontWeight: '700' }}>{inr(c.value)}</Text>
                   </View>
                 ))}
               </View>
@@ -43,7 +58,7 @@ export default function Finance() {
               <Card style={{ paddingVertical: 4 }}>
                 <List items={d.items} keyOf={(c: any) => c.id} render={(c: any) => (
                   <Row title={c.guest_name || c.ref} sub={<View style={{ gap: 4 }}><Text style={{ color: C.mute, fontSize: 13 }} numberOfLines={1}>{c.property_title} · {dshort(c.check_in)} → {dshort(c.check_out)}</Text>
-                    <View style={{ flexDirection: 'row', gap: 6 }}><Pill text={c.own_stay ? 'Your own stay' : (ST[c.status] || [c.status])[0]} t={c.own_stay ? 'muted' : (ST[c.status] || [, 'muted'])[1]} /><Pill text={c.type === 'ota' ? 'OTA' : 'Management'} t="ind" /></View></View>}
+                    <View style={{ flexDirection: 'row', gap: 6 }}><Pill text={c.own_stay ? 'Your own stay' : (ST[c.status] || [c.status])[0]} t={c.own_stay ? 'muted' : (ST[c.status] || [, 'muted'])[1]} />{c.mine === false ? <Pill text={`Co-host ${c.cohost ?? ''}`} t="muted" /> : null}<Pill text={c.type === 'ota' ? 'OTA' : 'Management'} t="ind" /></View></View>}
                     right={<View style={{ alignItems: 'flex-end' }}><Text style={{ fontWeight: '800', color: C.ink }}>{c.status === 'upcoming' ? '—' : inr(c.commission)}</Text><Text style={{ color: C.mute, fontSize: 12 }}>{inr(c.base)}</Text></View>} />
                 )} />
               </Card>

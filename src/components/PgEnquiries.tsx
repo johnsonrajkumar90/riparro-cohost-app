@@ -15,7 +15,7 @@ export function PgEnquiries({ top }: { top?: React.ReactNode }) {
   const [stage, setStage] = useState('open');
   const [q, setQ] = useState(''); const [search, setSearch] = useState('');
   const r = useLoad<any>('/pg/enquiries', { stage, q: search || undefined, pg: pg || undefined });
-  const b = useBulk('/pg/do/enquiry-bulk', r.reload);
+  const b = useBulk('/pg/do/enquiry-bulk', r.reload, () => (stage === 'contacted' ? r.reload() : setStage('contacted')));
   const [selecting, setSelecting] = useState(false);
   const picking = selecting || b.on;
   return (
@@ -27,7 +27,7 @@ export function PgEnquiries({ top }: { top?: React.ReactNode }) {
             <View style={{ flex: 1 }}><Field label="Search" value={q} onChangeText={setQ} placeholder="Name, mobile, college" returnKeyType="search" onSubmitEditing={() => setSearch(q.trim())} /></View>
             <Btn title="Find" kind="navy" onPress={() => setSearch(q.trim())} />
           </View>
-          <Seg scroll value={stage} onChange={k => { setStage(k); b.setSel([]); }} items={[{ key: 'open', label: 'To call', count: d.counts.new ?? 0 }, { key: 'active', label: 'In progress', count: ['contacted','interested','visit_scheduled','visited','follow_up','booked'].reduce((n, k) => n + (d.counts[k] ?? 0), 0) }, { key: 'due', label: 'Due', count: d.due }, ...Object.entries(d.stages as Record<string, string>).map(([k, l]) => ({ key: k, label: l, count: d.counts[k] }))]} />
+          <Seg scroll value={stage} onChange={k => { setStage(k); b.setSel([]); }} items={[{ key: 'open', label: 'To call', count: d.counts.new ?? 0 }, { key: 'contacted', label: 'Contacted', count: d.counts.contacted ?? 0 }, { key: 'active', label: 'In progress', count: ['interested','visit_scheduled','visited','follow_up','booked'].reduce((n, k) => n + (d.counts[k] ?? 0), 0) }, { key: 'due', label: 'Due', count: d.due }, ...Object.entries(d.stages as Record<string, string>).map(([k, l]) => ({ key: k, label: l, count: d.counts[k] }))]} />
           {d.items.length ? (
             <Card style={{ paddingVertical: 4 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
