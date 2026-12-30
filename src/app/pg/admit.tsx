@@ -8,6 +8,7 @@ import { api } from '../../lib/api';
 import { useFlash } from '../../lib/flash';
 import { useLoad } from '../../lib/useLoad';
 import { C, inr, ymd } from '../../lib/theme';
+import { RoomMap } from '../../components/RoomMap';
 
 /** Admit a resident: bed, rent, deposit, food plan, the student's details — and their email, so they can sign in to the app. */
 export default function Admit() {
@@ -15,7 +16,7 @@ export default function Admit() {
   const [pg, setPg] = useState(Number(p.pg) || usePgId());
   const q = useLoad<any>('/pg/admit', { pg });
   const flash = useFlash();
-  const [f, setF] = useState<Record<string, string>>({ move_in: ymd(new Date()), food_plan: 'included', deposit_paid: '0', deposit_method: 'cash', link_mypg: '1' });
+  const [f, setF] = useState<Record<string, string>>({ move_in: ymd(new Date()), food_plan: 'included', deposit_paid: '0', deposit_method: 'cash' });
   const set = (k: string) => (v: string) => setF(x => ({ ...x, [k]: v }));
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -29,7 +30,7 @@ export default function Admit() {
     if (!f.name?.trim() || !f.phone?.trim()) { setErr('Type the resident\'s name and mobile.'); return; }
     setBusy(true);
     try {
-      const r = await api<any>(`/pg/admit?pg=${pg}`, { body: { ...f, pg_id: pg, food_charge: f.food_charge || 0, link_mypg: f.link_mypg === '1', visit_id: p.visit || undefined } });
+      const r = await api<any>(`/pg/admit?pg=${pg}`, { body: { ...f, pg_id: pg, food_charge: f.food_charge || 0, visit_id: p.visit || undefined } });
       flash(r.message);
       router.replace((r.id ? `/pg/resident/${r.id}` : '/pg/residents') as any);
     } catch (e: any) { setErr(e?.message || 'Could not admit.'); } finally { setBusy(false); }
@@ -43,8 +44,13 @@ export default function Admit() {
           <Card>
             <H sub={d.pg.title}>Bed and rent</H>
             <View style={{ gap: 12, marginTop: 10 }}>
-              <Chips items={d.beds.map((b: any) => ({ key: String(b.id), label: `${b.label} · ${inr(b.rent)}${b.status === 'reserved' ? ' · reserved' : ''}` }))} value={f.bed_id || ''}
-                onChange={k => { const b = d.beds.find((x: any) => String(x.id) === k); setF(x => ({ ...x, bed_id: k, rent: b ? String(Math.round(b.rent)) : x.rent })); }} />
+              {d.map?.length ? (
+                <RoomMap map={d.map} value={f.bed_id} onPick={b => setF(x => ({ ...x, bed_id: String(b.id), rent: String(Math.round(b.rent)) }))} />
+              ) : (
+                <Chips items={d.beds.map((b: any) => ({ key: String(b.id), label: `${b.label} · ${inr(b.rent)}${b.status === 'reserved' ? ' · reserved' : ''}` }))} value={f.bed_id || ''}
+                  onChange={k => { const b = d.beds.find((x: any) => String(x.id) === k); setF(x => ({ ...x, bed_id: k, rent: b ? String(Math.round(b.rent)) : x.rent })); }} />
+              )}
+              {f.bed_id ? <Text style={{ color: C.ink2, fontWeight: '600' }}>Selected: {d.beds.find((b: any) => String(b.id) === f.bed_id)?.label ?? ''}</Text> : null}
               <View style={{ flexDirection: 'row', gap: 10 }}>
                 <View style={{ flex: 1 }}><DateField label="Move-in" value={f.move_in} onChange={set('move_in')} /></View>
                 <View style={{ flex: 1 }}><Field label="Rent / month (₹)" value={f.rent || ''} onChangeText={set('rent')} keyboardType="numeric" /></View>
@@ -75,11 +81,10 @@ export default function Admit() {
               <Text style={{ color: C.ink2, fontWeight: '600', fontSize: 13 }}>ID proof <Text style={{ color: C.mute, fontWeight: '400' }}>— last 4 characters only</Text></Text>
               <Chips items={Object.entries(d.id_types).map(([k, v]) => ({ key: k, label: v as string }))} value={f.id_type || ''} onChange={set('id_type')} />
               <Field label="Last 4 characters" value={f.id_last4 || ''} onChangeText={v => set('id_last4')(v.toUpperCase().slice(0, 4))} maxLength={4} autoCapitalize="characters" />
-              <Btn small kind={f.link_mypg === '1' ? 'ok' : 'line'} icon={f.link_mypg === '1' ? 'checkbox' : 'square-outline'} title='Link "My PG" on triparro.com (by email)' onPress={() => set('link_mypg')(f.link_mypg === '1' ? '0' : '1')} />
             </View>
           </Card>
           <Btn title="Admit resident" icon="person-add" onPress={save} busy={busy} testID="admitsave" />
-          <Notice t="info" text="With an email, the student can sign in to this app at once (Student? First time here) and see their room, rent and food menu." />
+          <Notice t="info" text={'"My PG" on triparro.com is linked automatically: now if they have an account with this email or mobile, otherwise as soon as they sign up there. With an email they can also sign in to this app at once (Student? First time here).'} />
         </>
       )}</Page>
     </>
