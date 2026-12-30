@@ -70,7 +70,17 @@ export default function BookingScreen() {
             {d.pay_link ? <Card style={{ gap: 8 }}><H sub={d.pay_link.what === 'balance' ? 'Balance due' : 'To confirm the booking'}>Payment link · {inr(d.pay_link.amount)}</H>
               <Btn small kind="ghost" icon="copy-outline" title="Copy payment link" onPress={async () => { await Clipboard.setStringAsync(d.pay_link.url); flash('Payment link copied.'); }} /></Card> : null}
             {d.finance ? <Card><H>Your commission</H><Row title={d.finance.status === 'upcoming' ? 'Worked out after check-out' : `${d.finance.rate}% of ${inr(d.finance.base)}`} right={<T b>{d.finance.status === 'upcoming' ? '—' : inr(d.finance.commission)}</T>} /></Card> : null}
-            {!b.cancelled && !b.pending ? (
+            {!d.in_finance && !b.cancelled && (!b.pending || b.is_out) ? (
+              <Card style={{ gap: 10 }}>
+                <H sub={b.pending ? 'Checked out — TripArro still says "awaiting payment" (e.g. paid at the property)' : 'Not in Finance & reports yet'}>Add to Finance</H>
+                <Btn title="Add to Finance" icon="add-circle" kind="ok" busy={busy} testID="addfinance" onPress={async () => {
+                  setBusy(true);
+                  try { const r = await api<any>('/finance/add', { body: { source: b.source, id: b.id } }); flash(r.message); q.reload(); }
+                  catch (e: any) { flash(e?.message || 'Could not add it.', false); } finally { setBusy(false); }
+                }} />
+              </Card>
+            ) : null}
+            {!b.cancelled ? (
               <Card style={{ gap: 10 }}>
                 <H sub={b.is_in ? `Checked in${d.checkin?.in_at ? ' ' + dtime(d.checkin.in_at) : ''}${b.id_docs ? ` · ${b.id_docs} ID photo${b.id_docs === 1 ? '' : 's'}` : ''}` : 'Not checked in yet'}>Front desk</H>
                 {b.is_out ? <Notice t="ok" text={`Checked out${d.checkin?.out_at ? ' ' + dtime(d.checkin.out_at) : ''}.`} /> : (
