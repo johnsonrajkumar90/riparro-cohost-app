@@ -69,7 +69,7 @@ export default function BookingScreen() {
             ) : null}
             {d.pay_link ? <Card style={{ gap: 8 }}><H sub={d.pay_link.what === 'balance' ? 'Balance due' : 'To confirm the booking'}>Payment link · {inr(d.pay_link.amount)}</H>
               <Btn small kind="ghost" icon="copy-outline" title="Copy payment link" onPress={async () => { await Clipboard.setStringAsync(d.pay_link.url); flash('Payment link copied.'); }} /></Card> : null}
-            {d.finance ? <Card><H>Your commission</H><Row title={d.finance.status === 'upcoming' ? 'Worked out after check-out' : `${d.finance.rate}% of ${inr(d.finance.base)}`} right={<T b>{d.finance.status === 'upcoming' ? '—' : inr(d.finance.commission)}</T>} /></Card> : null}
+            {d.finance ? <Card><H>{d.finance.mine === false ? `Commission · ${d.finance.cohost ?? 'co-host'} (your stay)` : 'Your commission'}</H><Row title={d.finance.status === 'upcoming' ? 'Worked out after check-out' : `${d.finance.rate}% of ${inr(d.finance.base)}`} right={<T b>{d.finance.status === 'upcoming' ? '—' : inr(d.finance.commission)}</T>} /></Card> : null}
             {!d.in_finance && !b.cancelled && (!b.pending || b.is_out) ? (
               <Card style={{ gap: 10 }}>
                 <H sub={b.pending ? 'Checked out — TripArro still says "awaiting payment" (e.g. paid at the property)' : 'Not in Finance & reports yet'}>Add to Finance</H>
