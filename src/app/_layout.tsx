@@ -15,8 +15,11 @@ function Gate() {
   useEffect(() => {
     if (!ready) return;
     const atLogin = seg[0] === 'login' || seg[0] === 'forgot'; // signed-out screens
+    const student = !!me?.features.student; // students (residents) get their own tabs under /student
     if (!me && !atLogin) router.replace('/login');
-    if (me && atLogin) router.replace('/');
+    else if (me && atLogin) router.replace(student ? '/student' : '/');
+    else if (me && student && seg[0] !== 'student') router.replace('/student');
+    else if (me && !student && seg[0] === 'student') router.replace('/');
   }, [ready, me, seg]);
 
   // tapping an alert opens the matching screen
@@ -30,6 +33,7 @@ function Gate() {
       <Stack.Screen name="login" options={{ headerShown: false }} />
       <Stack.Screen name="forgot" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="student" options={{ headerShown: false }} />
     </Stack>
   );
 }

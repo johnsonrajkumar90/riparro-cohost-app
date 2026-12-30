@@ -17,12 +17,14 @@ export class ApiError extends Error {
 
 export async function api<T = any>(path: string, opt: { method?: string; body?: any; query?: Record<string, any> } = {}): Promise<T> {
   const q = opt.query ? Object.entries(opt.query).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join('&') : '';
+  const isForm = typeof FormData !== 'undefined' && opt.body instanceof FormData;
   let res: Response;
   try {
     res = await fetch(`${SITE}/api/app${path}${q ? (path.includes('?') ? '&' : '?') + q : ''}`, {
       method: opt.method || (opt.body ? 'POST' : 'GET'),
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: opt.body ? JSON.stringify(opt.body) : undefined,
+      // FormData (a file upload) sets its own Content-Type with the boundary
+      headers: { Accept: 'application/json', ...(isForm ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: opt.body ? (isForm ? opt.body : JSON.stringify(opt.body)) : undefined,
     });
   } catch {
     throw new ApiError('No internet connection, or Co host can\'t be reached. Try again.', 0);

@@ -18,6 +18,7 @@ export function PgHome() {
     can('food') && { icon: 'restaurant', label: 'Kitchen', to: '/pg/kitchen', hue: 'pink' },
     (can('complaints') || can('complaints_own')) && { icon: 'construct', label: 'Complaints', to: '/pg/complaints', badge: q.data?.complaints, hue: 'violet' },
     { icon: 'calendar', label: 'Calendar', to: '/calendar', hue: 'teal' },
+    me && me.user.role !== 'pg_staff' && !me.user.admin && { icon: 'ribbon', label: 'Plan & pay', to: '/pg/plan', hue: 'amber' },
   ].filter(Boolean) as { icon: any; label: string; to: string; badge?: number; hue: Hue }[];
 
   if (me?.plan && !me.plan.open && me.user.role !== 'pg_staff' && !me.user.admin) return (

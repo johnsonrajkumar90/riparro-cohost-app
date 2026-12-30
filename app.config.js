@@ -27,6 +27,7 @@ module.exports = ({ config }) => {
   if (googleIos) plugins.push(['@react-native-google-signin/google-signin', { iosUrlScheme: 'com.googleusercontent.apps.' + googleIos.replace('.apps.googleusercontent.com', '') }]);
   const androidKey = process.env.GOOGLE_MAPS_ANDROID_KEY || process.env.GOOGLE_MAPS_API_KEY || '';
   const iosKey = process.env.GOOGLE_MAPS_IOS_KEY || '';
+  plugins.push(['expo-image-picker', { photosPermission: 'Choose a screenshot of your rent payment to send to your PG.', cameraPermission: false, microphonePermission: false }]);
   plugins.push(['react-native-maps', { androidGoogleMapsApiKey: androidKey || undefined, iosGoogleMapsApiKey: iosKey || undefined }]);
   plugins.unshift('./plugins/withFcmManifestFix'); // first in the list = runs last, after the others added theirs
   config.plugins = plugins;

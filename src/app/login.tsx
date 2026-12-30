@@ -39,7 +39,7 @@ export default function Login() {
   const showGoogle = !!opts?.google && googleSupported;
 
   return (
-    <AuthShell title="Sign in" sub="Use your triparro.com account, or the login TripArro or your PG owner gave you.">
+    <AuthShell title="Sign in" sub="For hosts, PG owners, staff and students. Use your triparro.com account, or the login you were given.">
       {q.ok ? <View style={{ marginBottom: 14 }}><Notice t="ok" text={q.ok} /></View> : null}
       {err ? <View style={{ marginBottom: 14 }}><Notice t="bad" text={err} /></View> : null}
 
@@ -59,9 +59,19 @@ export default function Login() {
         <Btn title="Sign in" onPress={go} busy={busy} disabled={gBusy} testID="signin" style={{ height: 52, borderRadius: 14, marginTop: 4 }} />
       </View>
 
-      <View style={{ marginTop: 22, padding: 14, borderRadius: 14, backgroundColor: C.navy50 }}>
+      <Pressable onPress={() => router.push({ pathname: '/forgot', params: { first: '1', ...(email.trim() ? { email: email.trim() } : {}) } })} testID="first"
+        style={{ marginTop: 18, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, backgroundColor: '#fff4e5', borderWidth: 1, borderColor: '#fed7aa' }}>
+        <Text style={{ fontSize: 22 }}>🎓</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: '#9a3412', fontWeight: '800' }}>Student? Your PG admitted you?</Text>
+          <Text style={{ color: '#9a3412', fontSize: 12.5, marginTop: 2 }}>First time here — set a password with the email you gave your PG.</Text>
+        </View>
+        <Text style={{ color: '#9a3412', fontWeight: '800' }}>›</Text>
+      </Pressable>
+
+      <View style={{ marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: C.navy50 }}>
         <Text style={{ color: C.ink2, fontSize: 12.5, lineHeight: 19 }}><Text style={{ fontWeight: '700' }}>Hosts, resort owners and PG owners:</Text> your triparro.com login works here, and your stays and PGs come with you.</Text>
-        <Text style={{ color: C.mute, fontSize: 12.5, lineHeight: 19, marginTop: 4 }}>Co-hosts and PG staff: use the password you were given, or "Forgot password?".</Text>
+        <Text style={{ color: C.mute, fontSize: 12.5, lineHeight: 19, marginTop: 4 }}>Co-hosts and PG staff: use the password you were given, or "Forgot password?". Students: your triparro.com login works too.</Text>
       </View>
     </AuthShell>
   );

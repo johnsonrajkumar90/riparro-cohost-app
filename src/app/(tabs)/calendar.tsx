@@ -100,48 +100,52 @@ export default function CalendarScreen() {
   const both = !!me?.features.stays && !!me?.features.pg;
   const [mode, setMode] = useState<'stays' | 'pg'>(me?.features.stays ? 'stays' : 'pg');
   const [width, setWidth] = useState(0);
-  const stays = useLoad<StaysCal>(mode === 'stays' ? '/calendar' : null, { month: ym, listing: listing || undefined });
+  const stays = useLoad<StaysCal>(mode === 'stays' ? '/calendar' : null, { month: ym });
   const pgq = useLoad<{ month: string; events: PgEvent[] }>(mode === 'pg' ? '/pg/calendar' : null, { month: ym, pg: pg || undefined });
   const q = mode === 'stays' ? stays : pgq;
 
+  const only = stays.data && stays.data.listings.length === 1 ? stays.data.listings[0].key : '';
+  const pick = listing || only; // the stay being shown ('' = the list of stays)
+  const keyOf = (b: Booking) => `${b.kind}:${b.property_id}`;
+  const mine = useMemo(() => stays.data ? { ...stays.data, bookings: stays.data.bookings.filter(b => keyOf(b) === pick), blocks: stays.data.blocks.filter(x => x.listing === pick) } : null, [stays.data, pick]);
   const go = (n: number) => { const m = shiftMonth(ym, n); setYm(m); setSel(m === today.slice(0, 7) ? today : m + '-01'); };
   const weeks = useMemo(() => weeksOf(ym), [ym]);
 
   const bars: Bar[] = useMemo(() => {
-    if (mode === 'stays' && stays.data) {
-      const b = stays.data.bookings.map(x => ({ key: x.source + x.id, start: x.check_in, end: addDays(x.check_out, -1) < x.check_in ? x.check_in : addDays(x.check_out, -1),
+    if (mode === 'stays' && mine) {
+      const b = mine.bookings.map(x => ({ key: x.source + x.id, start: x.check_in, end: addDays(x.check_out, -1) < x.check_in ? x.check_in : addDays(x.check_out, -1),
         label: (x.guest_name || platformName(x.platform)).split(' ')[0], hue: platformHue(x.platform) }));
-      const k = stays.data.blocks.map((x, i) => ({ key: 'blk' + i, start: x.from, end: addDays(x.to, -1) < x.from ? x.from : addDays(x.to, -1), label: 'Blocked', hue: 'navy' as Hue, striped: true }));
+      const k = mine.blocks.map((x, i) => ({ key: 'blk' + i, start: x.from, end: addDays(x.to, -1) < x.from ? x.from : addDays(x.to, -1), label: 'Blocked', hue: 'navy' as Hue, striped: true }));
       return [...b, ...k];
     }
     if (mode === 'pg' && pgq.data) return pgq.data.events.map((e, i) => ({ key: 'e' + i, start: e.date, end: e.date, label: e.title.split(' ')[0], hue: PG_HUE[e.type] }));
     return [];
-  }, [mode, stays.data, pgq.data]);
+  }, [mode, mine, pgq.data]);
 
   const summary = useMemo(() => {
-    if (mode !== 'stays' || !stays.data) return null;
+    if (mode !== 'stays' || !mine) return null;
     const first = ym + '-01', after = shiftMonth(ym, 1) + '-01';
     let nights = 0, value = 0, count = 0;
-    for (const b of stays.data.bookings) {
+    for (const b of mine.bookings) {
       const s = b.check_in > first ? b.check_in : first, e = b.check_out < after ? b.check_out : after;
       const n = Math.max(0, Math.round((new Date(e).getTime() - new Date(s).getTime()) / 864e5));
       nights += n;
       if (b.check_in >= first && b.check_in < after) { count++; value += Number(b.stay_value ?? b.amount ?? 0); }
     }
-    const hues = Array.from(new Set(stays.data.bookings.map(b => platformName(b.platform)))).slice(0, 6);
-    return { nights, value, count, hues, listings: stays.data.listings.length };
-  }, [mode, stays.data, ym]);
+    const hues = Array.from(new Set(mine.bookings.map(b => platformName(b.platform)))).slice(0, 6);
+    return { nights, value, count, hues };
+  }, [mode, mine, ym]);
 
   const day = useMemo(() => {
-    if (mode === 'stays' && stays.data) {
-      const L = stays.data.bookings;
+    if (mode === 'stays' && mine) {
+      const L = mine.bookings;
       return {
         arriving: L.filter(b => b.check_in === sel), leaving: L.filter(b => b.check_out === sel), staying: L.filter(b => b.check_in < sel && b.check_out > sel),
-        blocks: stays.data.blocks.filter(x => x.from <= sel && x.to > sel), events: [] as PgEvent[],
+        blocks: mine.blocks.filter(x => x.from <= sel && x.to > sel), events: [] as PgEvent[],
       };
     }
     return { arriving: [], leaving: [], staying: [], blocks: [] as Block[], events: (pgq.data?.events || []).filter(e => e.date === sel) };
-  }, [mode, stays.data, pgq.data, sel]);
+  }, [mode, mine, pgq.data, sel]);
   const nothing = !day.arriving.length && !day.leaving.length && !day.staying.length && !day.blocks.length && !day.events.length;
   const sect = (title: string, hue: Hue, icon: string, list: Booking[]) => list.length ? (
     <Card key={title}><H sub={`${list.length} booking${list.length === 1 ? '' : 's'}`} right={<Dot icon={icon} hue={hue} size={30} />}>{title}</H><List items={list} keyOf={b => b.source + b.id} render={b => <BookingRow b={b} />} /></Card>
@@ -159,18 +163,50 @@ export default function CalendarScreen() {
         {ym !== today.slice(0, 7) ? <Pressable onPress={() => { setYm(today.slice(0, 7)); setSel(today); }} style={{ paddingHorizontal: 12, height: 40, borderRadius: 12, backgroundColor: C.red, justifyContent: 'center' }}><Text style={{ color: '#fff', fontWeight: '800' }}>Today</Text></Pressable> : null}
       </View>
 
-      {mode === 'stays' && stays.data && stays.data.listings.length > 1 ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-          {[{ key: '', title: 'All places' }, ...stays.data.listings].map(l => {
-            const on = l.key === listing;
-            return <Pressable key={l.key || 'all'} onPress={() => setListing(l.key)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? P.violet.fg : '#fff' }}>
-              <Text style={{ color: on ? '#fff' : P.violet.fg, fontWeight: '700', fontSize: 13 }} numberOfLines={1}>{l.title}</Text></Pressable>;
-          })}
-        </ScrollView>
+      {mode === 'stays' && pick && stays.data && stays.data.listings.length > 1 ? (
+        <Pressable onPress={() => setListing('')} testID="allstays" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderRadius: 14, padding: 12 }}>
+          <Icon name="chevron-back" size={18} color={P.violet.fg} />
+          <View style={{ flex: 1 }}><Text style={{ color: C.mute, fontSize: 12 }}>All stays</Text><Text style={{ color: C.ink, fontWeight: '800', fontSize: 15 }} numberOfLines={1}>{stays.data.listings.find(l => l.key === pick)?.title}</Text></View>
+          <Text style={{ color: P.violet.fg, fontWeight: '700' }}>Change</Text>
+        </Pressable>
       ) : null}
 
       {q.error ? <Notice t="bad" text={q.error} onRetry={q.reload} /> : null}
 
+      {mode === 'stays' && !pick ? (
+        stays.data ? (
+          stays.data.listings.length ? (
+            <>
+              <H sub={`Tap a stay to see its calendar · ${monthName(ym)}`}>Your stays</H>
+              {stays.data.listings.map((l, k) => {
+                const list = stays.data!.bookings.filter(b => keyOf(b) === l.key);
+                const first = ym + '-01', after = shiftMonth(ym, 1) + '-01';
+                const nights = list.reduce((n, b) => n + Math.max(0, Math.round((new Date(b.check_out < after ? b.check_out : after).getTime() - new Date(b.check_in > first ? b.check_in : first).getTime()) / 864e5)), 0);
+                const days = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0).getDate();
+                const pct = Math.min(100, Math.round((nights / days) * 100));
+                const hue: Hue = (['violet', 'blue', 'teal', 'pink', 'orange', 'green'] as Hue[])[k % 6];
+                const next = list.filter(b => b.check_out > today).sort((a, z) => a.check_in.localeCompare(z.check_in))[0];
+                return (
+                  <Card key={l.key} onPress={() => setListing(l.key)} testID={`stay-${l.key}`}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                      <Dot icon={l.kind === 'resort' ? 'business' : 'home'} hue={hue} size={44} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15.5 }} numberOfLines={1}>{l.title}</Text>
+                        <Text style={{ color: C.mute, fontSize: 13 }}>{list.length} booking{list.length === 1 ? '' : 's'} · {nights} night{nights === 1 ? '' : 's'} booked{next ? ` · next ${next.guest_name ? next.guest_name.split(' ')[0] + ' ' : ''}${next.check_in.slice(8)}/${next.check_in.slice(5, 7)}` : ''}</Text>
+                      </View>
+                      <Icon name="chevron-forward" size={18} color={C.line2} />
+                    </View>
+                    <View style={{ height: 8, borderRadius: 4, backgroundColor: P[hue].bg, marginTop: 12, overflow: 'hidden' }}><View style={{ width: `${pct}%`, height: 8, backgroundColor: P[hue].fg }} /></View>
+                    <Text style={{ color: P[hue].fg, fontSize: 12, fontWeight: '700', marginTop: 4 }}>{pct}% booked in {monthName(ym)}</Text>
+                  </Card>
+                );
+              })}
+            </>
+          ) : <Empty icon="home-outline" title="No stays yet" text="Your stays and resorts show up here." />
+        ) : <Loading />
+      ) : null}
+
+      {mode === 'stays' && !pick ? null : <>
       <View style={{ backgroundColor: '#fff', borderRadius: 18, overflow: 'hidden', shadowColor: '#3b2a8a', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 }}
         onLayout={e => setWidth(e.nativeEvent.layout.width)}>
         <View style={{ flexDirection: 'row', backgroundColor: P.violet.fg }}>
@@ -206,6 +242,7 @@ export default function CalendarScreen() {
           onPress={e.tenant_id ? () => router.push(`/pg/resident/${e.tenant_id}` as any) : e.invoice_id ? () => router.push(`/pg/invoice/${e.invoice_id}` as any) : undefined} />
       )} /></Card> : null}
       {q.data && nothing ? <Empty icon="sunny-outline" title="Nothing on this day" text={mode === 'stays' ? 'Tap another day to see who arrives, stays and leaves.' : 'Tap another day to see move-ins, move-outs and rent.'} /> : null}
+      </>}
     </Screen>
   );
 }

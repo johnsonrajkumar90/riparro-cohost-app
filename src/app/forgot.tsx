@@ -8,7 +8,8 @@ import { C } from '../lib/theme';
 
 /** Forgot password: 1. email → 6-digit code by email. 2. code + new password. All inside the app. */
 export default function Forgot() {
-  const q = useLocalSearchParams<{ email?: string }>();
+  const q = useLocalSearchParams<{ email?: string; first?: string }>();
+  const first = q.first === '1'; // a student setting their first password
   const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState(q.email || '');
   const [code, setCode] = useState('');
@@ -49,7 +50,7 @@ export default function Forgot() {
   );
 
   return step === 1 ? (
-    <AuthShell compact top={back} title="Forgot your password?" sub="Type your email. We'll send a 6-digit code to set a new password.">
+    <AuthShell compact top={back} title={first ? 'Set your password' : 'Forgot your password?'} sub={first ? 'Type the email you gave your PG when you were admitted. We\'ll send a 6-digit code, then you choose your password.' : 'Type your email. We\'ll send a 6-digit code to set a new password.'}>
       {err ? <View style={{ marginBottom: 14 }}><Notice t="bad" text={err} /></View> : null}
       <View style={{ gap: 16 }}>
         <AuthInput label="Email" icon="mail-outline" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="username" placeholder="you@example.com" onSubmitEditing={send} returnKeyType="send" autoFocus={!q.email} testID="femail" />
@@ -58,7 +59,7 @@ export default function Forgot() {
       <Text style={{ color: C.mute, fontSize: 12.5, lineHeight: 19, marginTop: 20 }}>If your password is on triparro.com, this changes it there too. No email arriving? Check spam, or ask the TripArro admin (or your PG owner) to set a new password.</Text>
     </AuthShell>
   ) : (
-    <AuthShell compact top={back} title="Set a new password" sub={'Type the 6-digit code we emailed to ' + email.trim().toLowerCase() + ', and your new password.'}>
+    <AuthShell compact top={back} title={first ? 'Choose your password' : 'Set a new password'} sub={'Type the 6-digit code we emailed to ' + email.trim().toLowerCase() + ', and your new password.'}>
       {err ? <View style={{ marginBottom: 14 }}><Notice t="bad" text={err} /></View> : info ? <View style={{ marginBottom: 14 }}><Notice t="ok" text={info} /></View> : null}
       <View style={{ gap: 16 }}>
         <View style={{ gap: 6 }}>

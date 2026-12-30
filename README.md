@@ -132,10 +132,25 @@ npm run typecheck
   - Each booking platform has the same colour everywhere: TripArro red, Airbnb pink, Booking.com blue, Agoda violet, MakeMyTrip/Goibibo orange, resorts amber and others teal.
   - The colours live in `src/lib/theme.ts` (`P`, `HERO` and `platformHue`).
 - **Calendar tab (full month).**
+  - First a list of your stays and resorts, each with its bookings, nights and % booked this month. Tap one to see its calendar ("Change" goes back to the list). With only one stay, its calendar opens straight away.
   - A Monday-first month grid. Each booking is a coloured bar from check-in to the last night, with the guest's first name, and host blocks are grey.
   - Up to 3 bars show per day, plus "+N".
-  - Move between months with the arrows, or tap "Today". Filter by place.
-  - The month shows bookings, nights booked and value, with a colour key.
+  - Move between months with the arrows, or tap "Today".   - The month shows bookings, nights booked and value, with a colour key.
   - Tap a day to see who arrives, stays and leaves, plus any blocks.
   - **PG** (PG owners and staff): move-ins, move-outs, rent due and rent paid for the month. Tap one to open the resident or the bill.
   - Needs Co host v4.14.0 (`GET /api/app/calendar` and `GET /api/app/pg/calendar`).
+
+## Students (1.3.0)
+
+- **Students sign in** after their PG admits them:
+  - with their triparro.com account, or
+  - by tapping "🎓 Student? First time here" on the sign-in screen. They type the email they gave the PG, get a 6-digit code and choose a password.
+- **They get their own tabs:**
+  - **My PG:** room and bed, rent to pay, today's menu and notices.
+  - **Rent:** open bills; pay the PG's UPI ID (copy it, or open a UPI app on the phone); "I've paid — tell my PG" with the UTR and a screenshot; payments reported and receipts.
+  - **Food:** a 7-day menu with photos and veg / egg / non-veg marks, and "Skip this meal".
+  - **Help:** complaints.
+  - **More:** leave, the move-out request, the PG's details and rules, "Call my PG" and sign out.
+- **Everything stays inside the app.** A UPI app or the phone dialer opens only when the student taps those buttons.
+- Needs Co host v4.14.0.
+- **PG owners:** "Plan & pay" is now a tile on the PG home too (the PG plan and Sponsored with Razorpay checkout, as in More).

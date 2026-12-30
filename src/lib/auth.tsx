@@ -5,7 +5,7 @@ import { pushOff, pushOn } from './push';
 
 export type Me = {
   user: { id: number; name: string; email: string; role: string; staff_role: string | null; admin: boolean };
-  features: { stays: boolean; pg: boolean; admin: boolean };
+  features: { stays: boolean; pg: boolean; admin: boolean; student?: boolean };
   pg_permissions: string[];
   pgs: { id: number; title: string; city: string | null }[];
   plan: { open: boolean; trial: boolean; name: string | null; leads: boolean } | null;
