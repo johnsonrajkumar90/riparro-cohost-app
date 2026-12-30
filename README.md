@@ -191,3 +191,12 @@ The booking screen shows **Your commission** for your own rows. For a booking on
 **Commission · {co-host} (your stay)**: that commission is the co-host's and is on your host bill. "Add to Finance" only
 appears when the booking really isn't in Finance (a booking stored once for the stay's co-host counts). Needs Smart Service
 v4.15.1 or later.
+
+## Contacted tab and Finance by month (1.4.1)
+
+- **Enquiries:** stay and PG enquiries have a **Contacted** tab between *To call* and *In progress*. After "Mark contacted" the
+  app opens it.
+- **Finance:** shows *Income & commission, last 6 months*, with bars and a month-by-month list of income and commission.
+- **Host accounts:** a host whose stays a co-host runs sees *Co-host commission on your stays* in place of *Your commission*,
+  plus a third bar for it.
+- Needs Smart Service v4.15.2 or later.
