@@ -209,3 +209,9 @@ The Admit screen picks the bed on a room map, floor by floor (`src/components/Ro
 - the picked bed gets a red outline and a ✓, and its rent fills the Rent box.
 
 There is no "Link My PG" toggle: "My PG" on triparro.com is always linked automatically. Needs Smart Service v4.16.0 or later.
+
+## Razorpay only (1.4.2)
+
+Razorpay is the app's only online payment gateway (PG plan, Sponsored days and add-ons are paid in the app with Razorpay
+checkout). The app has no PayU code. When TripArro's Razorpay keys are missing, the Plan & pay screen says online payment isn't
+set up yet. Needs Smart Service v4.16.1 or later.

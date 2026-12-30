@@ -62,7 +62,7 @@ export default function Plan() {
               {a.trial ? <T mute>During the free trial, students' contact details stay hidden.</T> : null}
               {!a.open ? <Notice t="bad" text="Your PG plan has ended. Choose a plan below to use PG Manager again." /> : null}
             </Card>
-            {!d.razorpay ? <Notice t="warn" text="Online payment in the app uses Razorpay. TripArro's payment gateway isn't Razorpay right now — please contact TripArro." /> : d.mode === 'test' ? <Notice t="info" text="Razorpay is in test mode: no real money is taken." /> : null}
+            {!d.razorpay ? <Notice t="warn" text="Online payment isn't set up yet: TripArro's Razorpay keys are missing. Please contact TripArro." /> : d.mode === 'test' ? <Notice t="info" text="Razorpay is in test mode: no real money is taken." /> : null}
             <H sub="Prices include GST · pay with UPI, card, net banking or wallet">Choose a plan</H>
             {d.plans.length ? d.plans.map((p: any) => (
               <Card key={p.id} style={{ gap: 8 }} testID={`plan-${p.id}`}>
